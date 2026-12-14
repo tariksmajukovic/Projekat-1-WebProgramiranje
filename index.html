@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPI Akademija - Web programiranje</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-hover: #294e85;
+      --accent: #2c7be5;
+      --bg-page: #eef2f7;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --danger: #c0392b;
+      --danger-hover: #992d22;
+      --secondary: #64748b;
+      --secondary-hover: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Zaglavlje i navigacija */
+    .site-header {
+      background: linear-gradient(135deg, #162c4e 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      background-color: #ffffff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .nav-link {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 205px;
+      list-style: none;
+      margin: 0;
+      padding: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+      z-index: 1200;
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu li {
+      margin-bottom: 5px;
+    }
+
+    .dropdown-menu li:last-child {
+      margin-bottom: 0;
+    }
+
+    .dropdown-menu .nav-link {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border-color: #e2e8f0;
+    }
+
+    .dropdown-menu .nav-link:hover,
+    .dropdown-menu .nav-link.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Glavni okvir */
+    .container {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 26px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .section-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .content-article h3 {
+      color: var(--primary);
+      margin: 18px 0 8px;
+      font-size: 18px;
+    }
+
+    .content-article p {
+      margin: 0 0 12px;
+    }
+
+    .content-article ul,
+    .content-article ol {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+    }
+
+    .content-article li {
+      margin-bottom: 6px;
+    }
+
+    .address-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      line-height: 1.7;
+    }
+
+    /* Alatne trake i dugmad */
+    .toolbar,
+    .actions {
+      margin: 14px 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger-hover);
+    }
+
+    .status-badge {
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: #e2e8f0;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .bingo-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 700;
+      display: none;
+    }
+
+    .bingo-banner.visible {
+      display: block;
+    }
+
+    /* Bingo */
+    .bingo-card {
+      margin-top: 14px;
+      padding: 16px;
+      background-color: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+    }
+
+    .bingo-header {
+      text-align: center;
+      font-weight: 700;
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .bingo-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .bingo-table td {
+      border: 1px solid #64748b;
+      padding: 8px 6px;
+      height: 80px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 13px;
+      cursor: pointer;
+      background-color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .bingo-table td:hover {
+      background-color: #f1f5f9;
+    }
+
+    .bingo-table td.marked {
+      background-color: #bfdbfe;
+      color: #0f294a;
+      font-weight: 700;
+    }
+
+    .bingo-table td.free-space {
+      background-color: #dbeafe;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    /* Kviz */
+    .question-block {
+      margin-bottom: 16px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: var(--bg-soft);
+    }
+
+    .question-block h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .question-block label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+    }
+
+    .question-block label:hover {
+      background-color: #e2e8f0;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      display: none;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    .quiz-breakdown {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    /* Whiteboard */
+    .wb-box {
+      padding: 14px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .color-swatches {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #64748b;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    #wb-canvas {
+      display: block;
+      width: 100%;
+      max-width: 960px;
+      height: 440px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 2px solid #475569;
+      border-radius: 6px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Visual Board */
+    .vb-box {
+      padding: 14px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    #vb-board {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background-color: #e6d5b8;
+      border: 2px solid #8b5e3c;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .vb-item {
+      position: absolute;
+      padding: 10px 24px 10px 12px;
+      border-radius: 8px;
+      cursor: move;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      min-width: 130px;
+      max-width: 250px;
+    }
+
+    .vb-note {
+      background-color: #fdfd96;
+      color: #1e293b;
+      font-size: 14px;
+    }
+
+    .vb-quote {
+      background-color: #fff5e6;
+      color: #4b382a;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    .vb-img {
+      background-color: #ffffff;
+      padding: 8px 24px 8px 8px;
+    }
+
+    .vb-img img {
+      display: block;
+      max-width: 150px;
+      max-height: 120px;
+      border-radius: 4px;
+    }
+
+    .vb-delete {
+      position: absolute;
+      top: 3px;
+      right: 6px;
+      background: none;
+      border: none;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Kanban Board */
+    .kb-box {
+      padding: 14px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .kb-board {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .kb-column {
+      flex: 1;
+      min-width: 250px;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .kb-column h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      text-align: center;
+      color: var(--primary);
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .kb-task-list {
+      min-height: 240px;
+      padding: 8px;
+      background-color: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+    }
+
+    .kb-task {
+      position: relative;
+      background-color: #fef08a;
+      border: 1px solid #eab308;
+      border-radius: 6px;
+      padding: 9px 26px 9px 10px;
+      margin-bottom: 8px;
+      cursor: grab;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .kb-task:active {
+      cursor: grabbing;
+    }
+
+    .kb-task-del {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      background: none;
+      border: none;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* Akvarijum */
+    .aq-studio {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .aq-studio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .aq-sidebar {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .aq-sidebar h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .aq-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .aq-emoji-btn {
+      width: 44px;
+      height: 40px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .aq-emoji-btn:hover {
+      background-color: #e0f2fe;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .aq-water-panel {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .aq-water-swatches {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .aq-water-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #64748b;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .aq-water-chip.active {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .aq-legend {
+      font-size: 12px;
+      color: var(--text-muted);
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 10px;
+      line-height: 1.45;
+    }
+
+    .aq-main-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .aq-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .aq-zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Soba, zid, prozor i polica u kući kad se odzumira */
+    .aq-room-viewport {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      background:
+        linear-gradient(180deg, #f3eadb 0%, #e7dac5 68%, #cbb695 68%, #b99f79 100%);
+      border: 2px solid #b8a384;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* Dekorativni detalji u sobi (vide se kad se odzumira) */
+    .aq-room-window {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      width: 120px;
+      height: 145px;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
+      border: 5px solid #8b5e3c;
+      border-radius: 6px;
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .aq-room-window::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #8b5e3c;
+      transform: translateX(-50%);
+    }
+
+    .aq-room-window::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-color: #8b5e3c;
+      transform: translateY(-50%);
+    }
+
+    .aq-room-plant {
+      position: absolute;
+      bottom: 156px;
+      right: 26px;
+      font-size: 54px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .aq-zoom-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.16s ease-out;
+      z-index: 2;
+    }
+
+    .aq-tank-frame {
+      position: relative;
+      width: 84%;
+      max-width: 680px;
+      height: 365px;
+      border-radius: 10px;
+      box-shadow: 0 14px 28px rgba(30, 20, 10, 0.28);
+    }
+
+    #aq-tank {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 24%, rgba(6, 38, 72, 0.22) 100%),
+        #7ec8f2;
+      border: 4px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    #aq-tank::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 34%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Drvena polica ispod akvarijuma */
+    .aq-shelf {
+      width: 92%;
+      max-width: 740px;
+      height: 22px;
+      background: linear-gradient(180deg, #9c663a 0%, #784924 100%);
+      border: 2px solid #573216;
+      border-radius: 4px;
+      box-shadow: 0 10px 18px rgba(40, 22, 8, 0.35);
+      margin-top: -2px;
+      z-index: 3;
+    }
+
+    .aq-castle-bg {
+      position: absolute;
+      left: 50%;
+      bottom: 58px;
+      transform: translateX(-50%);
+      font-size: 112px;
+      line-height: 1;
+      opacity: 0.36;
+      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25));
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+
+    .aq-sand {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.25) 0%, transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          #e8cfa0 0px,
+          #dfb97c 18px,
+          #ecd6ab 36px
+        );
+      border-top: 3px solid #c9a162;
+      z-index: 3;
+    }
+
+    .aq-item {
+      position: absolute;
+      padding: 2px 5px;
+      border-radius: 10px;
+      cursor: move;
+      user-select: none;
+      z-index: 7;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.25));
+      transition: transform 0.14s ease;
+    }
+
+    .aq-item:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .aq-item.size-sm .aq-sprite {
+      font-size: 28px;
+    }
+
+    .aq-item.size-md .aq-sprite {
+      font-size: 42px;
+    }
+
+    .aq-item.size-lg .aq-sprite {
+      font-size: 58px;
+    }
+
+    .aq-item.size-xl .aq-sprite {
+      font-size: 84px;
+    }
+
+    .aq-item.bloated .aq-sprite {
+      display: inline-block;
+      transform: scale(1.38);
+    }
+
+    .aq-item.flipped .aq-sprite {
+      display: inline-block;
+      transform: scaleX(-1);
+    }
+
+    .aq-item.flipped.bloated .aq-sprite {
+      display: inline-block;
+      transform: scaleX(-1) scale(1.38);
+    }
+
+    .aq-delete {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: rgba(185, 28, 28, 0.9);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .aq-item:hover .aq-delete {
+      opacity: 1;
+    }
+
+    .aq-food {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #d97706;
+      border: 1px solid #78350f;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .aq-bubble {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Modali / Pop-up */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 10px;
+      color: var(--primary);
+    }
+
+    .modal-box input,
+    .modal-box select,
+    .modal-box textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin: 6px 0 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .site-footer {
+      max-width: 1080px;
+      margin: 0 auto 24px;
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-box">
+      <img src="slike/logo-ipi.png" alt="IPI Akademija Tuzla" class="brand-logo" onerror="this.style.display='none'" />
+      <div>
+        <h1 class="brand-title">IPI Akademija Tuzla</h1>
+        <p class="brand-sub">Internacionalna poslovno-informaciona akademija — Web programiranje</p>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><button type="button" class="nav-link active" data-section="pocetna">Početna</button></li>
+        <li><button type="button" class="nav-link" data-section="popis">Popis</button></li>
+        <li><button type="button" class="nav-link" data-section="raspored">Raspored</button></li>
+        <li><button type="button" class="nav-link" data-section="kontakt">Kontakt</button></li>
+
+        <li class="dropdown">
+          <button type="button" class="nav-link dropdown-toggle" id="funZoneToggle" aria-expanded="false">
+            Student Fun Zone
+          </button>
+          <ul class="dropdown-menu" id="funZoneMenu">
+            <li><button type="button" class="nav-link" data-section="bingo">Bingo</button></li>
+            <li><button type="button" class="nav-link" data-section="kviz">Kviz</button></li>
+            <li><button type="button" class="nav-link" data-section="whiteboard">Whiteboard</button></li>
+            <li><button type="button" class="nav-link" data-section="visual-board">Visual Board</button></li>
+            <li><button type="button" class="nav-link" data-section="kanban">Kanban</button></li>
+            <li><button type="button" class="nav-link" data-section="akvarijum">Akvarijum</button></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- POČETNA -->
+    <section id="section-pocetna" class="view-section active">
+      <div class="section-header">
+        <h2>O kursevima</h2>
+      </div>
+
+      <article class="content-article">
+        <p>IPI akademija više od pet godina održava stručne kurseve iz područja ICT-a.</p>
+        <p>Kursevi IPI namijenjeni su svima zainteresiranima za stjecanje osnovnih znanja o uporabi informacijsko-komunikacijskih tehnologija.</p>
+        <p>Kursevi su podijeljeni u nekoliko skupina:</p>
+        <ul>
+          <li>kursevi iz osnova upotrebe računara i Interneta</li>
+          <li>kursevi o web-tehnologijama, izradi web-stranica i web-sjedišta</li>
+          <li>kursevi o informatičkoj sigurnosti</li>
+          <li>uvodni kursevi o Linuxu i drugi.</li>
+        </ul>
+        <p>Kursevi se održavaju u moderno opremljenim, klimatiziranim učionicama veličine 50m2.</p>
+        <p>
+          Na osnovne kurseve mogu se prijaviti svi zainteresirani polaznici. Za polaznike koji su članovi akademske
+          zajednice (studenti, nastavnici te uposlenici visokih učilišta i javnih znanstvenih instituta) osigurane su
+          posebne pogodnosti (znatno niže cijene ili besplatni kursevi), a neke od pogodnosti primjenjuju se i na
+          polaznike koji nisu članovi akademske zajednice. I za nezaposlene su osigurani popusti za pohađanje kurseva.
+        </p>
+        <p>Objavljen je Raspored kurseva za tekući mjesec.</p>
+        <p>Za sva pitanja vezano za kurseve obratite se na e-mail adresu info@ipi-akademija.ba.</p>
+      </article>
+    </section>
+
+    <!-- POPIS -->
+    <section id="section-popis" class="view-section">
+      <div class="section-header">
+        <h2>Popis kurseva</h2>
+      </div>
+
+      <article class="content-article">
+        <h3>Kursevi o osnovama upotrebe računara i Interneta</h3>
+        <ol>
+          <li>Osnove računara (Windows)</li>
+          <li>Osnove komunikacija (Internet Explorer, Microsoft Outlook)</li>
+          <li>Obrada teksta (Word)</li>
+          <li>Proračunske tablice (Excel)</li>
+          <li>Upotreba baza podataka (Access)</li>
+          <li>Prezentacije (PowerPoint)</li>
+          <li>IT sigurnost</li>
+          <li>Online saradnja</li>
+        </ol>
+
+        <h3>Kursevi o web-tehnologijama, izradi web-stranica i web-sjedišta</h3>
+        <ol>
+          <li>Uvod u HTML</li>
+          <li>Uvod u CSS</li>
+          <li>Osnove JavaScripta</li>
+          <li>Uvod u XML</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- RASPORED -->
+    <section id="section-raspored" class="view-section">
+      <div class="section-header">
+        <h2>Raspored kurseva</h2>
+      </div>
+
+      <article class="content-article">
+        <p>Objavljen je raspored kurseva za juni.</p>
+      </article>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="section-kontakt" class="view-section">
+      <div class="section-header">
+        <h2>Kontakt</h2>
+      </div>
+
+      <article class="content-article">
+        <p>Do IPI-ja se može doći javnim gradskim prevozom ili taksijem.</p>
+
+        <div class="address-box">
+          <p style="margin:0 0 6px;"><strong>Naša adresa je:</strong></p>
+          <p style="margin:0;">
+            Sveučilišni računski centar<br />
+            Kulina bana br. 2 (Skver)<br />
+            Tuzla<br />
+            75000<br />
+            Bosna i Hercegovina
+          </p>
+        </div>
+
+        <p>E-mail: info@ipi-akademija.ba</p>
+      </article>
+    </section>
+
+    <!-- BINGO -->
+    <section id="section-bingo" class="view-section">
+      <div class="section-header">
+        <h2>Bingo Challenge</h2>
+        <p>
+          Pronađi nekoga ko ispunjava opis u polju. Skupi 5 potpisa zaredom (vodoravno, uspravno ili
+          dijagonalno) za BINGO! Svaka osoba može staviti inicijale na tvoj papir samo dva puta.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <span id="bingo-counter" class="status-badge">Označeno: 1 / 25</span>
+        <button type="button" id="btn-bingo-pdf" class="btn">Preuzmi kao PDF</button>
+        <button type="button" id="btn-bingo-reset" class="btn btn-secondary">Očisti oznake</button>
+      </div>
+
+      <div id="bingo-win-banner" class="bingo-banner">BINGO! Ostvarili ste niz od 5 označenih polja!</div>
+
+      <div id="bingo-export-area" class="bingo-card">
+        <div class="bingo-header">Pronađi nekoga ko...</div>
+        <table id="bingo-table" class="bingo-table">
+          <tbody>
+            <tr>
+              <td>Putovao je van zemlje.</td>
+              <td>Letio je avionom.</td>
+              <td>Ima više od troje braće i sestara.</td>
+              <td>Ima pet ili više kućnih ljubimaca.</td>
+              <td>Voli jesti kisele krastavce.</td>
+            </tr>
+            <tr>
+              <td>Igra košarku.</td>
+              <td>Voli Disney-eve crtane filmove.</td>
+              <td>Voli crtati.</td>
+              <td>Voli HTML.</td>
+              <td>Zna roniti.</td>
+            </tr>
+            <tr>
+              <td>Omiljena boja je narančasta.</td>
+              <td>Ne voli plažu.</td>
+              <td class="free-space marked">SLOBODAN PROSTOR</td>
+              <td>Dobar je u matematici.</td>
+              <td>Nema kućne ljubimce.</td>
+            </tr>
+            <tr>
+              <td>Ne voli čokoladu.</td>
+              <td>Boji se pauka.</td>
+              <td>Voli peći kolačiće.</td>
+              <td>Svira instrument.</td>
+              <td>Alergičan je na mačke ili pse.</td>
+            </tr>
+            <tr>
+              <td>Slavi rođendan u oktobru.</td>
+              <td>Voli jesti sir.</td>
+              <td>Igra online igre.</td>
+              <td>Ne voli pizzu.</td>
+              <td>Voli pjevati.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- KVIZ -->
+    <section id="section-kviz" class="view-section">
+      <div class="section-header">
+        <h2>KVIZ</h2>
+        <p>
+          Dobrodošli u studentski kviz! Testirajte svoje znanje o HTML-u i osnovama weba. Odaberite
+          tačan odgovor(e) za svako pitanje. Neki mogu imati više tačnih opcija!
+        </p>
+      </div>
+
+      <form id="quiz-form">
+        <div class="question-block">
+          <h3>1. Šta je skraćenica HTML?</h3>
+          <label><input type="radio" name="q1" value="a" /> Hyper Text Markup Language</label>
+          <label><input type="radio" name="q1" value="b" /> High Text Markdown Language</label>
+          <label><input type="radio" name="q1" value="c" /> Hyper Text Makeup Language</label>
+        </div>
+
+        <div class="question-block">
+          <h3>2. Koje se oznake koriste za izradu popisa u HTML-u?</h3>
+          <label><input type="checkbox" name="q2" value="ul" /> &lt;ul&gt;</label>
+          <label><input type="checkbox" name="q2" value="ol" /> &lt;ol&gt;</label>
+          <label><input type="checkbox" name="q2" value="li" /> &lt;li&gt;</label>
+          <label><input type="checkbox" name="q2" value="br" /> &lt;br&gt;</label>
+        </div>
+
+        <div class="question-block">
+          <h3>3. Koja se oznaka koristi za umetanje slike?</h3>
+          <label><input type="radio" name="q3" value="image" /> &lt;image&gt;</label>
+          <label><input type="radio" name="q3" value="img" /> &lt;img&gt;</label>
+          <label><input type="radio" name="q3" value="src" /> &lt;src&gt;</label>
+        </div>
+
+        <div class="question-block">
+          <h3>4. Koji od sljedećih su valjani HTML atributi?</h3>
+          <label><input type="checkbox" name="q4" value="href" /> href</label>
+          <label><input type="checkbox" name="q4" value="src" /> src</label>
+          <label><input type="checkbox" name="q4" value="bold" /> bold</label>
+          <label><input type="checkbox" name="q4" value="alt" /> alt</label>
+        </div>
+
+        <div class="question-block">
+          <h3>5. Koji je ispravan način za stvaranje linkova u HTML-u?</h3>
+          <label><input type="radio" name="q5" value="a" /> &lt;a url="example.com"&gt;Click&lt;/a&gt;</label>
+          <label><input type="radio" name="q5" value="b" /> &lt;a href="example.com"&gt;Click&lt;/a&gt;</label>
+          <label><input type="radio" name="q5" value="c" /> &lt;link&gt;Click&lt;/link&gt;</label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btn-check-quiz" class="btn">Provjerite odgovore</button>
+          <button type="reset" id="btn-reset-quiz" class="btn btn-secondary">Poništi</button>
+        </div>
+      </form>
+
+      <div id="quiz-result" class="result-box"></div>
+    </section>
+
+    <!-- 1. INTERAKTIVNI WHITEBOARD -->
+    <section id="section-whiteboard" class="view-section">
+      <div class="section-header">
+        <h2>Interaktivni Whiteboard</h2>
+        <p>Crtajte po ploči, birajte boje i debljinu četke, brišite, snimite PNG ili PDF i pošaljite mailom.</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="wb-color">Boja:</label>
+        <input type="color" id="wb-color" value="#1b365d" />
+
+        <div class="color-swatches" aria-label="Brze boje">
+          <button type="button" class="swatch" data-color="#1b365d" style="background:#1b365d;" title="Tamnoplava"></button>
+          <button type="button" class="swatch" data-color="#dc2626" style="background:#dc2626;" title="Crvena"></button>
+          <button type="button" class="swatch" data-color="#16a34a" style="background:#16a34a;" title="Zelena"></button>
+          <button type="button" class="swatch" data-color="#d97706" style="background:#d97706;" title="Narandžasta"></button>
+          <button type="button" class="swatch" data-color="#000000" style="background:#000000;" title="Crna"></button>
+        </div>
+
+        <label for="wb-size">Četka: <span id="wb-size-label">3px</span></label>
+        <input type="range" id="wb-size" min="1" max="20" value="3" />
+
+        <button type="button" id="wb-eraser-btn" class="btn btn-secondary">Briši</button>
+        <button type="button" id="wb-clear-btn" class="btn btn-danger">Čista ploča</button>
+        <button type="button" id="wb-png-btn" class="btn">Snimi PNG</button>
+        <button type="button" id="wb-pdf-btn" class="btn">Snimi kao PDF</button>
+        <button type="button" class="btn btn-mail" data-board-name="Interaktivni Whiteboard">Pošalji mailom</button>
+      </div>
+
+      <div id="wb-export-area" class="wb-box">
+        <canvas id="wb-canvas" width="960" height="440"></canvas>
+      </div>
+    </section>
+
+    <!-- 2. VISUAL BOARD -->
+    <section id="section-visual-board" class="view-section">
+      <div class="section-header">
+        <h2>Visual Board</h2>
+        <p>Dodajte Post-It bilješke, slike ili citate, povlačite ih po ploči, snimite u pregledniku, izvezite u PDF ili pošaljite mailom.</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="vb-note-color">Boja bilješke:</label>
+        <select id="vb-note-color">
+          <option value="#fdfd96">Žuta</option>
+          <option value="#ffb6b9">Roza</option>
+          <option value="#c6f1e7">Mint</option>
+          <option value="#f6d6ad">Breskva</option>
+          <option value="#bfdbfe">Svijetloplava</option>
+        </select>
+
+        <button type="button" id="vb-add-note" class="btn">+ Post It</button>
+        <button type="button" id="vb-add-image" class="btn">+ Slika</button>
+        <input type="file" id="vb-file-input" accept="image/*" style="display:none;" />
+        <button type="button" id="vb-add-quote" class="btn">+ Citat</button>
+        <button type="button" id="vb-save-btn" class="btn btn-secondary">Snimi</button>
+        <button type="button" id="vb-clear-btn" class="btn btn-danger">Očisti ploču</button>
+        <button type="button" id="vb-pdf-btn" class="btn">Snimi kao PDF</button>
+        <button type="button" class="btn btn-mail" data-board-name="Visual Board">Pošalji mailom</button>
+      </div>
+
+      <div id="vb-export-area" class="vb-box">
+        <div id="vb-board"></div>
+      </div>
+    </section>
+
+    <!-- 3. KANBAN BOARD -->
+    <section id="section-kanban" class="view-section">
+      <div class="section-header">
+        <h2>Kanban Board</h2>
+        <p>Dodajte zadatke, prevlačite ih između kolona, snimite PNG ili PDF i pošaljite mailom.</p>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" id="kb-add-btn" class="btn">Dodaj zadatak</button>
+        <button type="button" id="kb-png-btn" class="btn">Snimi PNG</button>
+        <button type="button" id="kb-pdf-btn" class="btn">Snimi kao PDF</button>
+        <button type="button" class="btn btn-mail" data-board-name="Kanban Board">Pošalji mailom</button>
+        <button type="button" id="kb-clear-btn" class="btn btn-danger">Očisti ploču</button>
+      </div>
+
+      <div id="kb-export-area" class="kb-box">
+        <div class="kb-board">
+          <div class="kb-column" data-status="todo">
+            <h3>To Do</h3>
+            <div class="kb-task-list" id="kb-todo"></div>
+          </div>
+          <div class="kb-column" data-status="progress">
+            <h3>In Progress</h3>
+            <div class="kb-task-list" id="kb-progress"></div>
+          </div>
+          <div class="kb-column" data-status="done">
+            <h3>Done</h3>
+            <div class="kb-task-list" id="kb-done"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AKVARIJUM -->
+    <section id="section-akvarijum" class="view-section">
+      <div class="section-header">
+        <h2>Akvarijum</h2>
+        <p>Kliknite emoji da dodate ribu, biljku ili dekoraciju, povlačite ih mišem, odzumirajte da vidite policu i sobu, bacite hranu, mijenjajte vodu, snimite PNG/PDF ili pošaljite mailom.</p>
+      </div>
+
+      <div id="aq-export-area">
+        <div class="aq-studio">
+          <aside class="aq-sidebar">
+            <h3>Ribe</h3>
+            <div class="aq-picker-grid">
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="shark" data-aq-emoji="🦈" data-aq-size="size-lg" title="Ajkula">🦈</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="whale" data-aq-emoji="🐳" data-aq-size="size-xl" title="Kit">🐳</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="dolphin" data-aq-emoji="🐬" data-aq-size="size-lg" title="Delfin">🐬</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="tropical" data-aq-emoji="🐠" data-aq-size="size-md" title="Tropska riba">🐠</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="puffer" data-aq-emoji="🐡" data-aq-size="size-md" title="Napuhača">🐡</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="gold" data-aq-emoji="🐟" data-aq-size="size-sm" title="Mala riba">🐟</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="octopus" data-aq-emoji="🐙" data-aq-size="size-md" title="Hobotnica">🐙</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="fish" data-aq-species="crab" data-aq-emoji="🦀" data-aq-size="size-sm" title="Rak">🦀</button>
+            </div>
+
+            <h3>Biljke i dekor</h3>
+            <div class="aq-picker-grid">
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="decor" data-aq-species="castle" data-aq-emoji="🏰" data-aq-size="size-lg">🏰</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="plant" data-aq-species="plant" data-aq-emoji="🌿" data-aq-size="size-lg">🌿</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="plant" data-aq-species="plant" data-aq-emoji="🌱" data-aq-size="size-md">🌱</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="decor" data-aq-species="decor" data-aq-emoji="🪨" data-aq-size="size-md">🪨</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="decor" data-aq-species="decor" data-aq-emoji="🐚" data-aq-size="size-sm">🐚</button>
+              <button type="button" class="aq-emoji-btn aq-add" data-aq-type="decor" data-aq-species="decor" data-aq-emoji="⚓" data-aq-size="size-md">⚓</button>
+            </div>
+
+            <div class="aq-water-panel">
+              <label for="aq-water-color" style="font-size:13px;font-weight:700;color:var(--primary);display:block;">Boja vode</label>
+              <select id="aq-water-color" style="width:100%;padding:6px 8px;margin-top:6px;border:1px solid #94a3b8;border-radius:6px;font-size:13px;">
+                <option value="#7ec8f2">Azurna voda</option>
+                <option value="#bfe8ff">Svijetlo plava</option>
+                <option value="#56b4e9">Duboka plava</option>
+                <option value="#7ce0d3">Tirkizna</option>
+                <option value="#2b6cb0">Koraljna dubina</option>
+              </select>
+
+              <div class="aq-water-swatches" aria-label="Nijanse vode">
+                <button type="button" class="aq-water-chip active" data-color="#7ec8f2" style="background:#7ec8f2;" title="Azurna voda"></button>
+                <button type="button" class="aq-water-chip" data-color="#bfe8ff" style="background:#bfe8ff;" title="Svijetlo plava"></button>
+                <button type="button" class="aq-water-chip" data-color="#56b4e9" style="background:#56b4e9;" title="Duboka plava"></button>
+                <button type="button" class="aq-water-chip" data-color="#7ce0d3" style="background:#7ce0d3;" title="Tirkizna"></button>
+                <button type="button" class="aq-water-chip" data-color="#2b6cb0" style="background:#2b6cb0;" title="Koraljna dubina"></button>
+              </div>
+            </div>
+
+            <div class="aq-legend">
+              <strong>Ponašanja:</strong><br />
+              🦈 Ajkula je brza i lovi male ribe (🐟).<br />
+              🐳 Kit je ogroman i pravi mjehuriće.<br />
+              🐬 Delfin brzo pliva i skakuće.<br />
+              🐠/🐟/🐡/🐙/🦀 imaju svoj ritam i jedu hranu.
+            </div>
+          </aside>
+
+          <div class="aq-main-panel">
+            <div class="aq-top-bar">
+              <div class="aq-zoom-group">
+                <button type="button" id="aq-zoom-out" class="btn btn-secondary btn-sm" title="Udalji">−</button>
+                <span id="aq-zoom-label" class="status-badge">100%</span>
+                <button type="button" id="aq-zoom-in" class="btn btn-secondary btn-sm" title="Ubliži">+</button>
+                <button type="button" id="aq-zoom-reset" class="btn btn-secondary btn-sm">Reset</button>
+                <button type="button" id="aq-swim-btn" class="btn btn-secondary btn-sm">Plivanje: Uklj</button>
+                <button type="button" id="aq-feed-btn" class="btn btn-sm">Baci hranu</button>
+              </div>
+
+              <div class="aq-zoom-group">
+                <button type="button" id="aq-png-btn" class="btn btn-sm">Snimi kao PNG</button>
+                <button type="button" id="aq-pdf-btn" class="btn btn-sm">Snimi kao PDF</button>
+                <button type="button" class="btn btn-sm btn-mail" data-board-name="Akvarijum">Pošalji mailom</button>
+                <button type="button" id="aq-clear-btn" class="btn btn-danger btn-sm">Isprazni</button>
+              </div>
+            </div>
+
+            <div class="aq-room-viewport" id="aq-viewport">
+              <div class="aq-room-window" aria-hidden="true"></div>
+              <div class="aq-room-plant" aria-hidden="true">🪴</div>
+
+              <div class="aq-zoom-stage" id="aq-zoom-stage">
+                <div class="aq-tank-frame">
+                  <div id="aq-tank">
+                    <div class="aq-castle-bg" aria-hidden="true">🏰</div>
+                    <div class="aq-sand"></div>
+                  </div>
+                </div>
+                <div class="aq-shelf" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>IPI Akademija Tuzla — Web programiranje</p>
+  </footer>
+
+  <!-- MODAL: DODAJ KANBAN ZADATAK -->
+  <div id="kbTaskModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>Dodaj zadatak</h3>
+      <label for="kbTaskInput">Naziv zadatka:</label>
+      <input type="text" id="kbTaskInput" placeholder="Unesite naziv zadatka..." />
+
+      <label for="kbColumnSelect">Početna kolona:</label>
+      <select id="kbColumnSelect">
+        <option value="todo">To Do</option>
+        <option value="progress">In Progress</option>
+        <option value="done">Done</option>
+      </select>
+
+      <div class="actions">
+        <button type="button" id="kbModalAdd" class="btn">Dodaj</button>
+        <button type="button" id="kbModalCancel" class="btn btn-secondary">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OČISTI KANBAN PLOČU -->
+  <div id="kbClearModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>Očisti cijelu ploču?</h3>
+      <p>Ova radnja će ukloniti sve zadatke sa Kanban ploče.</p>
+      <div class="actions">
+        <button type="button" id="kbClearYes" class="btn btn-danger">Očisti</button>
+        <button type="button" id="kbClearNo" class="btn btn-secondary">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZAJEDNIČKI POP-UP: POŠALJI MAILOM -->
+  <div id="mailModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="mailModalTitle">Pošalji mailom</h3>
+      <label for="mailRecipientInput">E-mail adresa primaoca:</label>
+      <input type="email" id="mailRecipientInput" placeholder="primjer@email.com" />
+
+      <label for="mailSubjectInput">Naslov poruke:</label>
+      <input type="text" id="mailSubjectInput" />
+
+      <label for="mailBodyInput">Poruka:</label>
+      <textarea id="mailBodyInput" rows="3"></textarea>
+
+      <div class="actions">
+        <button type="button" id="mailSendBtn" class="btn">Pošalji</button>
+        <button type="button" id="mailCancelBtn" class="btn btn-secondary">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Navigacija i padajući meni
+      var dropdown = document.querySelector(".dropdown");
+      var toggle = document.getElementById("funZoneToggle");
+      var buttons = document.querySelectorAll("[data-section]");
+      var sections = document.querySelectorAll(".view-section");
+
+      function openSection(id) {
+        if (!id) return;
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.toggle("active", sections[i].id === "section-" + id);
+        }
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].classList.toggle("active", buttons[j].getAttribute("data-section") === id);
+        }
+        if (dropdown) {
+          dropdown.classList.remove("open");
+        }
+      }
+
+      if (toggle && dropdown) {
+        toggle.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropdown.classList.toggle("open");
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove("open");
+          }
+        });
+      }
+
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openSection(this.getAttribute("data-section"));
+        });
+      }
+
+      // Zajednički PDF izvoz
+      function exportElementToPdf(elementId, fileName, orientation) {
+        var area = document.getElementById(elementId);
+        if (!area || typeof html2canvas === "undefined" || !window.jspdf) {
+          alert("PDF biblioteka nije učitana.");
+          return;
+        }
+        html2canvas(area, { scale: 2 }).then(function (canvas) {
+          var imgData = canvas.toDataURL("image/png");
+          var jsPDF = window.jspdf.jsPDF;
+          var pdf = new jsPDF(orientation || "l", "mm", "a4");
+          var pageW = pdf.internal.pageSize.getWidth() - 20;
+          var pageH = pdf.internal.pageSize.getHeight() - 20;
+          var ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+          var w = canvas.width * ratio;
+          var h = canvas.height * ratio;
+          pdf.addImage(imgData, "PNG", 10, 10, w, h);
+          pdf.save(fileName);
+        });
+      }
+
+      // Zajednički mailto pop-up
+      var mailModal = document.getElementById("mailModal");
+      var mailModalTitle = document.getElementById("mailModalTitle");
+      var mailRecipientInput = document.getElementById("mailRecipientInput");
+      var mailSubjectInput = document.getElementById("mailSubjectInput");
+      var mailBodyInput = document.getElementById("mailBodyInput");
+      var mailSendBtn = document.getElementById("mailSendBtn");
+      var mailCancelBtn = document.getElementById("mailCancelBtn");
+
+      var mailTriggers = document.querySelectorAll(".btn-mail");
+      for (var m = 0; m < mailTriggers.length; m++) {
+        mailTriggers[m].addEventListener("click", function () {
+          var boardName = this.getAttribute("data-board-name") || "Board";
+          mailModalTitle.textContent = "Pošalji mailom — " + boardName;
+          mailRecipientInput.value = "";
+          mailSubjectInput.value = "Izvoz: " + boardName;
+          mailBodyInput.value = "Poštovani,\n\nŠaljem sadržaj sekcije " + boardName + " iz projekta Web programiranje.";
+          mailModal.classList.add("open");
+          mailRecipientInput.focus();
+        });
+      }
+
+      if (mailCancelBtn) {
+        mailCancelBtn.addEventListener("click", function () {
+          mailRecipientInput.value = "";
+          mailSubjectInput.value = "";
+          mailBodyInput.value = "";
+          mailModal.classList.remove("open");
+        });
+      }
+
+      if (mailSendBtn) {
+        mailSendBtn.addEventListener("click", function () {
+          var email = mailRecipientInput.value.trim();
+          if (!email) {
+            alert("Unesite e-mail adresu primaoca.");
+            return;
+          }
+          var subject = encodeURIComponent(mailSubjectInput.value.trim() || "Izvoz ploče");
+          var body = encodeURIComponent(mailBodyInput.value.trim() || "");
+          window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + subject + "&body=" + body;
+          mailRecipientInput.value = "";
+          mailModal.classList.remove("open");
+        });
+      }
+
+      // BINGO
+      var rows = document.querySelectorAll("#bingo-table tr");
+      var cells = document.querySelectorAll("#bingo-table td:not(.free-space)");
+      var bingoCounter = document.getElementById("bingo-counter");
+      var bingoWinBanner = document.getElementById("bingo-win-banner");
+
+      function checkBingoStatus() {
+        var grid = [];
+        var markedCount = 0;
+        for (var r = 0; r < rows.length; r++) {
+          var tds = rows[r].querySelectorAll("td");
+          var rowArr = [];
+          for (var c = 0; c < tds.length; c++) {
+            var isMarked = tds[c].classList.contains("marked");
+            if (isMarked) markedCount++;
+            rowArr.push(isMarked);
+          }
+          grid.push(rowArr);
+        }
+
+        if (bingoCounter) {
+          bingoCounter.textContent = "Označeno: " + markedCount + " / 25";
+        }
+
+        var hasBingo = false;
+        for (var i = 0; i < 5; i++) {
+          if (grid[i][0] && grid[i][1] && grid[i][2] && grid[i][3] && grid[i][4]) hasBingo = true;
+          if (grid[0][i] && grid[1][i] && grid[2][i] && grid[3][i] && grid[4][i]) hasBingo = true;
+        }
+        if (grid[0][0] && grid[1][1] && grid[2][2] && grid[3][3] && grid[4][4]) hasBingo = true;
+        if (grid[0][4] && grid[1][3] && grid[2][2] && grid[3][1] && grid[4][0]) hasBingo = true;
+
+        if (bingoWinBanner) {
+          bingoWinBanner.classList.toggle("visible", hasBingo);
+        }
+      }
+
+      for (var b = 0; b < cells.length; b++) {
+        cells[b].addEventListener("click", function () {
+          this.classList.toggle("marked");
+          checkBingoStatus();
+        });
+      }
+
+      var resetBingo = document.getElementById("btn-bingo-reset");
+      if (resetBingo) {
+        resetBingo.addEventListener("click", function () {
+          for (var r = 0; r < cells.length; r++) {
+            cells[r].classList.remove("marked");
+          }
+          checkBingoStatus();
+        });
+      }
+
+      var pdfBingo = document.getElementById("btn-bingo-pdf");
+      if (pdfBingo) {
+        pdfBingo.addEventListener("click", function () {
+          exportElementToPdf("bingo-export-area", "bingo-challenge.pdf", "p");
+        });
+      }
+
+      checkBingoStatus();
+
+      // KVIZ
+      var checkQuiz = document.getElementById("btn-check-quiz");
+      var quizForm = document.getElementById("quiz-form");
+      var quizResult = document.getElementById("quiz-result");
+
+      function sameArray(a, b) {
+        if (a.length !== b.length) return false;
+        var sa = a.slice().sort();
+        var sb = b.slice().sort();
+        for (var i = 0; i < sa.length; i++) {
+          if (sa[i] !== sb[i]) return false;
+        }
+        return true;
+      }
+
+      if (checkQuiz && quizForm && quizResult) {
+        checkQuiz.addEventListener("click", function () {
+          var fd = new FormData(quizForm);
+          var score = 0;
+          var checks = [
+            { q: "Pitanje 1", ok: fd.get("q1") === "a", tip: "Hyper Text Markup Language" },
+            { q: "Pitanje 2", ok: sameArray(fd.getAll("q2"), ["ul", "ol", "li"]), tip: "<ul>, <ol> i <li>" },
+            { q: "Pitanje 3", ok: fd.get("q3") === "img", tip: "<img>" },
+            { q: "Pitanje 4", ok: sameArray(fd.getAll("q4"), ["href", "src", "alt"]), tip: "href, src i alt" },
+            { q: "Pitanje 5", ok: fd.get("q5") === "b", tip: '<a href="example.com">Click</a>' }
+          ];
+
+          var itemsHtml = "";
+          for (var i = 0; i < checks.length; i++) {
+            if (checks[i].ok) score++;
+            itemsHtml += "<li><strong>" + checks[i].q + ":</strong> " +
+              (checks[i].ok ? "Tačno" : "Netačno (tačno: " + checks[i].tip + ")") + "</li>";
+          }
+
+          var pct = Math.round((score / 5) * 100);
+          quizResult.innerHTML =
+            "<strong>Rezultat: " + score + " / 5 (" + pct + "%)</strong>" +
+            "<ul class='quiz-breakdown'>" + itemsHtml + "</ul>";
+          quizResult.classList.add("visible");
+        });
+
+        quizForm.addEventListener("reset", function () {
+          quizResult.innerHTML = "";
+          quizResult.classList.remove("visible");
+        });
+      }
+
+      // 1. INTERAKTIVNI WHITEBOARD
+      var wbCanvas = document.getElementById("wb-canvas");
+      if (wbCanvas) {
+        var wbCtx = wbCanvas.getContext("2d");
+        wbCtx.fillStyle = "#ffffff";
+        wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
+
+        var wbColor = document.getElementById("wb-color");
+        var wbSize = document.getElementById("wb-size");
+        var wbSizeLabel = document.getElementById("wb-size-label");
+        var wbEraserBtn = document.getElementById("wb-eraser-btn");
+        var wbClearBtn = document.getElementById("wb-clear-btn");
+        var wbPngBtn = document.getElementById("wb-png-btn");
+        var wbPdfBtn = document.getElementById("wb-pdf-btn");
+        var swatches = document.querySelectorAll(".swatch");
+
+        var wbDrawing = false;
+        var wbErasing = false;
+
+        function getWbCoords(e) {
+          var rect = wbCanvas.getBoundingClientRect();
+          var clientX = e.clientX || (e.touches && e.touches[0] && e.touches[0].clientX);
+          var clientY = e.clientY || (e.touches && e.touches[0] && e.touches[0].clientY);
+          return {
+            x: (clientX - rect.left) * (wbCanvas.width / rect.width),
+            y: (clientY - rect.top) * (wbCanvas.height / rect.height)
+          };
+        }
+
+        function startWbDraw(e) {
+          wbDrawing = true;
+          var pos = getWbCoords(e);
+          wbCtx.beginPath();
+          wbCtx.moveTo(pos.x, pos.y);
+        }
+
+        function drawWb(e) {
+          if (!wbDrawing) return;
+          var pos = getWbCoords(e);
+          wbCtx.lineWidth = wbSize.value;
+          wbCtx.lineCap = "round";
+          wbCtx.strokeStyle = wbErasing ? "#ffffff" : wbColor.value;
+          wbCtx.lineTo(pos.x, pos.y);
+          wbCtx.stroke();
+          wbCtx.beginPath();
+          wbCtx.moveTo(pos.x, pos.y);
+        }
+
+        function stopWbDraw() {
+          wbDrawing = false;
+          wbCtx.beginPath();
+        }
+
+        wbCanvas.addEventListener("mousedown", startWbDraw);
+        wbCanvas.addEventListener("mousemove", drawWb);
+        window.addEventListener("mouseup", stopWbDraw);
+
+        wbCanvas.addEventListener("touchstart", function (e) {
+          e.preventDefault();
+          startWbDraw(e);
+        });
+        wbCanvas.addEventListener("touchmove", function (e) {
+          e.preventDefault();
+          drawWb(e);
+        });
+        wbCanvas.addEventListener("touchend", stopWbDraw);
+
+        if (wbSize && wbSizeLabel) {
+          wbSize.addEventListener("input", function () {
+            wbSizeLabel.textContent = wbSize.value + "px";
+          });
+        }
+
+        if (wbColor) {
+          wbColor.addEventListener("input", function () {
+            wbErasing = false;
+            if (wbEraserBtn) wbEraserBtn.textContent = "Briši";
+          });
+        }
+
+        for (var s = 0; s < swatches.length; s++) {
+          swatches[s].addEventListener("click", function () {
+            var col = this.getAttribute("data-color");
+            if (wbColor) wbColor.value = col;
+            wbErasing = false;
+            if (wbEraserBtn) wbEraserBtn.textContent = "Briši";
+          });
+        }
+
+        if (wbEraserBtn) {
+          wbEraserBtn.addEventListener("click", function () {
+            wbErasing = !wbErasing;
+            wbEraserBtn.textContent = wbErasing ? "Piši" : "Briši";
+          });
+        }
+
+        if (wbClearBtn) {
+          wbClearBtn.addEventListener("click", function () {
+            wbCtx.fillStyle = "#ffffff";
+            wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
+          });
+        }
+
+        if (wbPngBtn) {
+          wbPngBtn.addEventListener("click", function () {
+            var link = document.createElement("a");
+            link.href = wbCanvas.toDataURL("image/png");
+            link.download = "whiteboard.png";
+            link.click();
+          });
+        }
+
+        if (wbPdfBtn) {
+          wbPdfBtn.addEventListener("click", function () {
+            exportElementToPdf("wb-export-area", "whiteboard.pdf", "l");
+          });
+        }
+      }
+
+      // 2. VISUAL BOARD
+      var vbBoard = document.getElementById("vb-board");
+      var vbNoteColor = document.getElementById("vb-note-color");
+      var vbAddNote = document.getElementById("vb-add-note");
+      var vbAddImage = document.getElementById("vb-add-image");
+      var vbFileInput = document.getElementById("vb-file-input");
+      var vbAddQuote = document.getElementById("vb-add-quote");
+      var vbSaveBtn = document.getElementById("vb-save-btn");
+      var vbClearBtn = document.getElementById("vb-clear-btn");
+      var vbPdfBtn = document.getElementById("vb-pdf-btn");
+
+      function makeDraggable(el) {
+        var dragging = false;
+        var offsetX = 0;
+        var offsetY = 0;
+
+        el.addEventListener("mousedown", function (e) {
+          if (e.target.classList.contains("vb-delete") || e.target.isContentEditable) return;
+          dragging = true;
+          var rect = el.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          el.style.zIndex = 20;
+        });
+
+        window.addEventListener("mousemove", function (e) {
+          if (!dragging || !vbBoard) return;
+          var boardRect = vbBoard.getBoundingClientRect();
+          var x = e.clientX - boardRect.left - offsetX;
+          var y = e.clientY - boardRect.top - offsetY;
+          x = Math.max(0, Math.min(x, vbBoard.clientWidth - el.offsetWidth));
+          y = Math.max(0, Math.min(y, vbBoard.clientHeight - el.offsetHeight));
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+        });
+
+        window.addEventListener("mouseup", function () {
+          if (dragging) {
+            dragging = false;
+            el.style.zIndex = 1;
+            saveVbState();
+          }
+        });
+      }
+
+      function createVbItem(type, content, x, y, bgColor) {
+        if (!vbBoard) return;
+        var item = document.createElement("div");
+        item.className = "vb-item";
+        item.setAttribute("data-type", type);
+        item.style.left = (x || 24) + "px";
+        item.style.top = (y || 24) + "px";
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "vb-delete";
+        delBtn.textContent = "×";
+        delBtn.title = "Obriši";
+        delBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          item.remove();
+          saveVbState();
+        });
+        item.appendChild(delBtn);
+
+        if (type === "note") {
+          item.classList.add("vb-note");
+          item.style.backgroundColor = bgColor || (vbNoteColor ? vbNoteColor.value : "#fdfd96");
+          var body = document.createElement("div");
+          body.contentEditable = "true";
+          body.textContent = content || "Nova bilješka...";
+          body.addEventListener("input", saveVbState);
+          item.appendChild(body);
+        } else if (type === "quote") {
+          item.classList.add("vb-quote");
+          var qBody = document.createElement("div");
+          qBody.contentEditable = "true";
+          qBody.textContent = content || "\"Učenje kroz praksu gradi znanje.\"";
+          qBody.addEventListener("input", saveVbState);
+          item.appendChild(qBody);
+        } else if (type === "image") {
+          item.classList.add("vb-img");
+          var img = document.createElement("img");
+          img.src = content || "slike/logo-ipi.png";
+          img.alt = "Slika";
+          item.appendChild(img);
+        }
+
+        makeDraggable(item);
+        vbBoard.appendChild(item);
+      }
+
+      function saveVbState() {
+        if (!vbBoard) return;
+        var items = vbBoard.querySelectorAll(".vb-item");
+        var data = [];
+        for (var i = 0; i < items.length; i++) {
+          var el = items[i];
+          var type = el.getAttribute("data-type");
+          var content = "";
+          if (type === "image") {
+            var img = el.querySelector("img");
+            content = img ? img.src : "";
+          } else {
+            var div = el.querySelector("div");
+            content = div ? div.textContent : "";
+          }
+          data.push({
+            type: type,
+            content: content,
+            left: parseInt(el.style.left, 10) || 24,
+            top: parseInt(el.style.top, 10) || 24,
+            bgColor: el.style.backgroundColor || ""
+          });
+        }
+        localStorage.setItem("wp_visual_board_data", JSON.stringify(data));
+      }
+
+      function loadVbState() {
+        if (!vbBoard) return;
+        var raw = localStorage.getItem("wp_visual_board_data");
+        if (!raw) {
+          createVbItem("note", "Projekat 1 — Visual Board", 28, 28, "#fdfd96");
+          createVbItem("quote", "\"Jednostavnost je preduslov pouzdanosti.\"", 265, 50, "");
+          return;
+        }
+        try {
+          var arr = JSON.parse(raw);
+          for (var i = 0; i < arr.length; i++) {
+            createVbItem(arr[i].type, arr[i].content, arr[i].left, arr[i].top, arr[i].bgColor);
+          }
+        } catch (err) {}
+      }
+
+      if (vbAddNote) {
+        vbAddNote.addEventListener("click", function () {
+          createVbItem("note", "Nova bilješka...", 36, 36, vbNoteColor ? vbNoteColor.value : "#fdfd96");
+          saveVbState();
+        });
+      }
+
+      if (vbAddQuote) {
+        vbAddQuote.addEventListener("click", function () {
+          createVbItem("quote", "\"Novi citat za inspiraciju.\"", 65, 65, "");
+          saveVbState();
+        });
+      }
+
+      if (vbAddImage) {
+        vbAddImage.addEventListener("click", function () {
+          var choice = prompt("Unesite URL slike (ili ostavite prazno za izbor slike sa računara):", "");
+          if (choice === null) return;
+          if (choice.trim() !== "") {
+            createVbItem("image", choice.trim(), 90, 90, "");
+            saveVbState();
+          } else if (vbFileInput) {
+            vbFileInput.click();
+          }
+        });
+      }
+
+      if (vbFileInput) {
+        vbFileInput.addEventListener("change", function () {
+          var file = vbFileInput.files && vbFileInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            createVbItem("image", ev.target.result, 95, 95, "");
+            saveVbState();
+          };
+          reader.readAsDataURL(file);
+          vbFileInput.value = "";
+        });
+      }
+
+      if (vbSaveBtn) {
+        vbSaveBtn.addEventListener("click", function () {
+          saveVbState();
+          alert("Visual Board je snimljen.");
+        });
+      }
+
+      if (vbClearBtn) {
+        vbClearBtn.addEventListener("click", function () {
+          if (vbBoard) vbBoard.innerHTML = "";
+          localStorage.removeItem("wp_visual_board_data");
+        });
+      }
+
+      if (vbPdfBtn) {
+        vbPdfBtn.addEventListener("click", function () {
+          exportElementToPdf("vb-export-area", "visual-board.pdf", "l");
+        });
+      }
+
+      loadVbState();
+
+      // 3. KANBAN BOARD
+      var kbTodo = document.getElementById("kb-todo");
+      var kbProgress = document.getElementById("kb-progress");
+      var kbDone = document.getElementById("kb-done");
+      var kbAddBtn = document.getElementById("kb-add-btn");
+      var kbPngBtn = document.getElementById("kb-png-btn");
+      var kbPdfBtn = document.getElementById("kb-pdf-btn");
+      var kbClearBtn = document.getElementById("kb-clear-btn");
+
+      var kbTaskModal = document.getElementById("kbTaskModal");
+      var kbTaskInput = document.getElementById("kbTaskInput");
+      var kbColumnSelect = document.getElementById("kbColumnSelect");
+      var kbModalAdd = document.getElementById("kbModalAdd");
+      var kbModalCancel = document.getElementById("kbModalCancel");
+
+      var kbClearModal = document.getElementById("kbClearModal");
+      var kbClearYes = document.getElementById("kbClearYes");
+      var kbClearNo = document.getElementById("kbClearNo");
+
+      var draggedTask = null;
+
+      function saveKanbanState() {
+        if (!kbTodo || !kbProgress || !kbDone) return;
+        var state = { todo: [], progress: [], done: [] };
+        var lists = { todo: kbTodo, progress: kbProgress, done: kbDone };
+        for (var key in lists) {
+          var tasks = lists[key].querySelectorAll(".kb-task-text");
+          for (var i = 0; i < tasks.length; i++) {
+            state[key].push(tasks[i].textContent);
+          }
+        }
+        localStorage.setItem("wp_kanban_state", JSON.stringify(state));
+      }
+
+      function createKanbanTask(text, columnKey) {
+        var card = document.createElement("div");
+        card.className = "kb-task";
+        card.draggable = true;
+
+        var span = document.createElement("span");
+        span.className = "kb-task-text";
+        span.textContent = text;
+        card.appendChild(span);
+
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "kb-task-del";
+        del.textContent = "×";
+        del.title = "Obriši zadatak";
+        del.addEventListener("click", function (e) {
+          e.stopPropagation();
+          card.remove();
+          saveKanbanState();
+        });
+        card.appendChild(del);
+
+        card.addEventListener("dragstart", function () {
+          draggedTask = card;
+          setTimeout(function () {
+            card.style.opacity = "0.5";
+          }, 0);
+        });
+
+        card.addEventListener("dragend", function () {
+          card.style.opacity = "1";
+          draggedTask = null;
+          saveKanbanState();
+        });
+
+        var targetList = kbTodo;
+        if (columnKey === "progress" && kbProgress) targetList = kbProgress;
+        if (columnKey === "done" && kbDone) targetList = kbDone;
+        if (targetList) targetList.appendChild(card);
+      }
+
+      var taskLists = document.querySelectorAll(".kb-task-list");
+      for (var l = 0; l < taskLists.length; l++) {
+        taskLists[l].addEventListener("dragover", function (e) {
+          e.preventDefault();
+        });
+        taskLists[l].addEventListener("drop", function (e) {
+          e.preventDefault();
+          if (draggedTask) {
+            this.appendChild(draggedTask);
+            saveKanbanState();
+          }
+        });
+      }
+
+      function loadKanbanState() {
+        if (!kbTodo || !kbProgress || !kbDone) return;
+        kbTodo.innerHTML = "";
+        kbProgress.innerHTML = "";
+        kbDone.innerHTML = "";
+
+        var raw = localStorage.getItem("wp_kanban_state");
+        if (!raw) {
+          createKanbanTask("Završiti Bingo i Kviz sekcije", "todo");
+          createKanbanTask("Urediti Whiteboard, Visual Board i Kanban", "progress");
+          createKanbanTask("Postaviti jedinstveni index.html okvir", "done");
+          return;
+        }
+        try {
+          var st = JSON.parse(raw);
+          (st.todo || []).forEach(function (t) { createKanbanTask(t, "todo"); });
+          (st.progress || []).forEach(function (t) { createKanbanTask(t, "progress"); });
+          (st.done || []).forEach(function (t) { createKanbanTask(t, "done"); });
+        } catch (err) {}
+      }
+
+      if (kbAddBtn && kbTaskModal && kbTaskInput) {
+        kbAddBtn.addEventListener("click", function () {
+          kbTaskInput.value = "";
+          if (kbColumnSelect) kbColumnSelect.value = "todo";
+          kbTaskModal.classList.add("open");
+          kbTaskInput.focus();
+        });
+      }
+
+      if (kbModalCancel && kbTaskModal) {
+        kbModalCancel.addEventListener("click", function () {
+          kbTaskInput.value = "";
+          kbTaskModal.classList.remove("open");
+        });
+      }
+
+      if (kbModalAdd && kbTaskInput && kbTaskModal) {
+        kbModalAdd.addEventListener("click", function () {
+          var val = kbTaskInput.value.trim();
+          if (!val) {
+            alert("Unesite tekst zadatka.");
+            return;
+          }
+          var col = kbColumnSelect ? kbColumnSelect.value : "todo";
+          createKanbanTask(val, col);
+          saveKanbanState();
+          kbTaskInput.value = "";
+          kbTaskModal.classList.remove("open");
+        });
+      }
+
+      if (kbClearBtn && kbClearModal) {
+        kbClearBtn.addEventListener("click", function () {
+          kbClearModal.classList.add("open");
+        });
+      }
+
+      if (kbClearNo && kbClearModal) {
+        kbClearNo.addEventListener("click", function () {
+          kbClearModal.classList.remove("open");
+        });
+      }
+
+      if (kbClearYes && kbClearModal) {
+        kbClearYes.addEventListener("click", function () {
+          if (kbTodo) kbTodo.innerHTML = "";
+          if (kbProgress) kbProgress.innerHTML = "";
+          if (kbDone) kbDone.innerHTML = "";
+          localStorage.removeItem("wp_kanban_state");
+          kbClearModal.classList.remove("open");
+        });
+      }
+
+      if (kbPngBtn) {
+        kbPngBtn.addEventListener("click", function () {
+          var area = document.getElementById("kb-export-area");
+          if (!area || typeof html2canvas === "undefined") {
+            alert("Biblioteka za snimanje nije učitana.");
+            return;
+          }
+          html2canvas(area, { scale: 2 }).then(function (canvas) {
+            var link = document.createElement("a");
+            link.href = canvas.toDataURL("image/png");
+            link.download = "kanban-board.png";
+            link.click();
+          });
+        });
+      }
+
+      if (kbPdfBtn) {
+        kbPdfBtn.addEventListener("click", function () {
+          exportElementToPdf("kb-export-area", "kanban-board.pdf", "l");
+        });
+      }
+
+      loadKanbanState();
+
+      // 4. AKVARIJUM
+      var aqTank = document.getElementById("aq-tank");
+      var aqViewport = document.getElementById("aq-viewport");
+      var aqZoomStage = document.getElementById("aq-zoom-stage");
+      var aqWaterSelect = document.getElementById("aq-water-color");
+      var aqWaterChips = document.querySelectorAll(".aq-water-chip");
+      var aqSwimBtn = document.getElementById("aq-swim-btn");
+      var aqFeedBtn = document.getElementById("aq-feed-btn");
+      var aqClearBtn = document.getElementById("aq-clear-btn");
+      var aqPngBtn = document.getElementById("aq-png-btn");
+      var aqPdfBtn = document.getElementById("aq-pdf-btn");
+      var aqZoomInBtn = document.getElementById("aq-zoom-in");
+      var aqZoomOutBtn = document.getElementById("aq-zoom-out");
+      var aqZoomResetBtn = document.getElementById("aq-zoom-reset");
+      var aqZoomLabel = document.getElementById("aq-zoom-label");
+      var aqAddButtons = document.querySelectorAll(".aq-add");
+
+      var aqSwimEnabled = true;
+      var aqZoom = 1;
+      var aqEntities = [];
+      var aqFoods = [];
+      var aqBubbles = [];
+
+      function applyAquariumZoom() {
+        aqZoom = Math.max(0.55, Math.min(1.4, Number(aqZoom.toFixed(2))));
+        if (aqZoomStage) {
+          aqZoomStage.style.transform = "scale(" + aqZoom + ")";
+        }
+        if (aqZoomLabel) {
+          aqZoomLabel.textContent = Math.round(aqZoom * 100) + "%";
+        }
+      }
+
+      if (aqZoomInBtn) {
+        aqZoomInBtn.addEventListener("click", function () {
+          aqZoom += 0.1;
+          applyAquariumZoom();
+        });
+      }
+
+      if (aqZoomOutBtn) {
+        aqZoomOutBtn.addEventListener("click", function () {
+          aqZoom -= 0.1;
+          applyAquariumZoom();
+        });
+      }
+
+      if (aqZoomResetBtn) {
+        aqZoomResetBtn.addEventListener("click", function () {
+          aqZoom = 1;
+          applyAquariumZoom();
+        });
+      }
+
+      if (aqViewport) {
+        aqViewport.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          aqZoom += e.deltaY < 0 ? 0.08 : -0.08;
+          applyAquariumZoom();
+        }, { passive: false });
+      }
+
+      function setAquariumWaterColor(colorHex) {
+        if (!aqTank) return;
+        aqTank.style.backgroundColor = colorHex;
+        if (aqWaterSelect) {
+          aqWaterSelect.value = colorHex;
+        }
+        for (var c = 0; c < aqWaterChips.length; c++) {
+          var chipColor = aqWaterChips[c].getAttribute("data-color");
+          aqWaterChips[c].classList.toggle("active", chipColor && chipColor.toLowerCase() === colorHex.toLowerCase());
+        }
+      }
+
+      if (aqWaterSelect) {
+        aqWaterSelect.addEventListener("change", function () {
+          setAquariumWaterColor(aqWaterSelect.value);
+        });
+      }
+
+      for (var wc = 0; wc < aqWaterChips.length; wc++) {
+        aqWaterChips[wc].addEventListener("click", function () {
+          setAquariumWaterColor(this.getAttribute("data-color"));
+        });
+      }
+
+      function spawnBubble(x, y) {
+        if (!aqTank) return;
+        var b = document.createElement("div");
+        b.className = "aq-bubble";
+        b.style.left = x + "px";
+        b.style.top = y + "px";
+        aqTank.appendChild(b);
+        aqBubbles.push({
+          el: b,
+          x: x,
+          y: y,
+          vy: 1.4 + Math.random() * 1.1,
+          drift: (Math.random() - 0.5) * 0.8
+        });
+      }
+
+      function makeTankDraggable(el, entityObj) {
+        var dragging = false;
+        var offsetX = 0;
+        var offsetY = 0;
+
+        el.addEventListener("mousedown", function (e) {
+          if (e.target.classList.contains("aq-delete")) return;
+          dragging = true;
+          if (entityObj) entityObj.dragging = true;
+          var rect = el.getBoundingClientRect();
+          offsetX = (e.clientX - rect.left) / aqZoom;
+          offsetY = (e.clientY - rect.top) / aqZoom;
+          el.style.zIndex = 20;
+        });
+
+        window.addEventListener("mousemove", function (e) {
+          if (!dragging || !aqTank) return;
+          var tankRect = aqTank.getBoundingClientRect();
+          var unscaledW = aqTank.clientWidth;
+          var unscaledH = aqTank.clientHeight;
+          var x = (e.clientX - tankRect.left) / aqZoom - offsetX;
+          var y = (e.clientY - tankRect.top) / aqZoom - offsetY;
+          x = Math.max(0, Math.min(x, unscaledW - el.offsetWidth));
+          y = Math.max(0, Math.min(y, unscaledH - el.offsetHeight - 8));
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          if (entityObj) {
+            entityObj.x = x;
+            entityObj.y = y;
+          }
+        });
+
+        window.addEventListener("mouseup", function () {
+          if (dragging) {
+            dragging = false;
+            if (entityObj) entityObj.dragging = false;
+            el.style.zIndex = 7;
+          }
+        });
+      }
+
+      function getSpeciesSpeed(species) {
+        if (species === "dolphin") return 2.15;
+        if (species === "shark") return 1.85;
+        if (species === "whale") return 0.52;
+        if (species === "tropical") return 1.25;
+        if (species === "crab") return 0.75;
+        if (species === "octopus") return 0.95;
+        return 0.9;
+      }
+
+      function addAquariumItem(type, species, emojiChar, sizeClass, x, y) {
+        if (!aqTank) return;
+        var item = document.createElement("div");
+        item.className = "aq-item " + (sizeClass || "size-md");
+        item.setAttribute("data-aq-type", type);
+        item.setAttribute("data-aq-species", species || "fish");
+
+        var maxX = Math.max(40, aqTank.clientWidth - 115);
+        var defaultY = species === "crab"
+          ? aqTank.clientHeight - 92
+          : (type === "fish" ? 45 + Math.random() * 195 : aqTank.clientHeight - 118);
+
+        var startX = typeof x === "number" ? x : 24 + Math.random() * maxX;
+        var startY = typeof y === "number" ? y : defaultY;
+
+        item.style.left = startX + "px";
+        item.style.top = startY + "px";
+
+        var sprite = document.createElement("span");
+        sprite.className = "aq-sprite";
+        sprite.textContent = emojiChar;
+        item.appendChild(sprite);
+
+        var speedVal = getSpeciesSpeed(species);
+        var dir = Math.random() < 0.5 ? -1 : 1;
+
+        var entityObj = {
+          el: item,
+          type: type,
+          species: species || "fish",
+          sizeClass: sizeClass || "size-md",
+          x: startX,
+          y: startY,
+          vx: dir * speedVal,
+          baseSpeed: speedVal,
+          phase: Math.random() * Math.PI * 2,
+          burstTimer: 0,
+          bloatTimer: 0,
+          dragging: false
+        };
+
+        if (type === "fish" && entityObj.vx < 0) {
+          item.classList.add("flipped");
+        }
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "aq-delete";
+        delBtn.textContent = "×";
+        delBtn.title = "Obriši";
+        delBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          removeAquariumEntity(entityObj);
+        });
+        item.appendChild(delBtn);
+
+        makeTankDraggable(item, entityObj);
+        aqTank.appendChild(item);
+        aqEntities.push(entityObj);
+      }
+
+      function removeAquariumEntity(entityObj) {
+        if (!entityObj) return;
+        if (entityObj.el && entityObj.el.parentNode) {
+          entityObj.el.remove();
+        }
+        aqEntities = aqEntities.filter(function (entry) {
+          return entry !== entityObj;
+        });
+      }
+
+      for (var a = 0; a < aqAddButtons.length; a++) {
+        aqAddButtons[a].addEventListener("click", function () {
+          addAquariumItem(
+            this.getAttribute("data-aq-type"),
+            this.getAttribute("data-aq-species"),
+            this.getAttribute("data-aq-emoji"),
+            this.getAttribute("data-aq-size")
+          );
+        });
+      }
+
+      if (aqSwimBtn) {
+        aqSwimBtn.addEventListener("click", function () {
+          aqSwimEnabled = !aqSwimEnabled;
+          aqSwimBtn.textContent = aqSwimEnabled ? "Plivanje: Uklj" : "Plivanje: Isklj";
+        });
+      }
+
+      if (aqFeedBtn && aqTank) {
+        aqFeedBtn.addEventListener("click", function () {
+          for (var f = 0; f < 16; f++) {
+            var pellet = document.createElement("div");
+            pellet.className = "aq-food";
+            var px = 35 + Math.random() * Math.max(50, aqTank.clientWidth - 70);
+            var py = 14 + Math.random() * 40;
+            pellet.style.left = px + "px";
+            pellet.style.top = py + "px";
+            aqTank.appendChild(pellet);
+
+            aqFoods.push({
+              el: pellet,
+              x: px,
+              y: py,
+              vy: 1.1 + Math.random() * 0.6,
+              eaten: false
+            });
+          }
+        });
+      }
+
+      if (aqClearBtn && aqTank) {
+        aqClearBtn.addEventListener("click", function () {
+          var existing = aqTank.querySelectorAll(".aq-item, .aq-food, .aq-bubble");
+          for (var i = 0; i < existing.length; i++) {
+            existing[i].remove();
+          }
+          aqEntities = [];
+          aqFoods = [];
+          aqBubbles = [];
+        });
+      }
+
+      if (aqPngBtn) {
+        aqPngBtn.addEventListener("click", function () {
+          var area = document.getElementById("aq-export-area");
+          if (!area || typeof html2canvas === "undefined") {
+            alert("Biblioteka za snimanje nije učitana.");
+            return;
+          }
+          html2canvas(area, { scale: 2 }).then(function (canvas) {
+            var link = document.createElement("a");
+            link.href = canvas.toDataURL("image/png");
+            link.download = "akvarijum.png";
+            link.click();
+          });
+        });
+      }
+
+      if (aqPdfBtn) {
+        aqPdfBtn.addEventListener("click", function () {
+          exportElementToPdf("aq-export-area", "akvarijum.pdf", "l");
+        });
+      }
+
+      // Glavni loop animacije: hrana, mjehurići, posebna ponašanja vrsta i ajkula koja jede male ribe
+      setInterval(function () {
+        if (!aqTank) return;
+        var tankW = aqTank.clientWidth;
+        var tankH = aqTank.clientHeight;
+        var sandTop = tankH - 70;
+
+        // 1. Hrana pada prema dnu
+        for (var f = aqFoods.length - 1; f >= 0; f--) {
+          var food = aqFoods[f];
+          if (food.eaten) {
+            if (food.el && food.el.parentNode) food.el.remove();
+            aqFoods.splice(f, 1);
+            continue;
+          }
+          food.y += food.vy;
+          food.el.style.top = food.y + "px";
+          if (food.y >= sandTop) {
+            if (food.el && food.el.parentNode) food.el.remove();
+            aqFoods.splice(f, 1);
+          }
+        }
+
+        // 2. Mjehurići idu prema površini
+        for (var b = aqBubbles.length - 1; b >= 0; b--) {
+          var bub = aqBubbles[b];
+          bub.y -= bub.vy;
+          bub.x += Math.sin(bub.y * 0.08) * bub.drift;
+          bub.el.style.top = bub.y + "px";
+          bub.el.style.left = bub.x + "px";
+          if (bub.y <= 8) {
+            if (bub.el && bub.el.parentNode) bub.el.remove();
+            aqBubbles.splice(b, 1);
+          }
+        }
+
+        if (!aqSwimEnabled) return;
+
+        for (var i = aqEntities.length - 1; i >= 0; i--) {
+          var ent = aqEntities[i];
+          if (!ent || ent.type !== "fish" || ent.dragging) continue;
+
+          var widthAllowance = ent.species === "whale" ? 115 : 85;
+          var maxX = Math.max(20, tankW - widthAllowance);
+
+          // Napuhača se kratko naduva kad pojede ili kad joj se približi ajkula/kit
+          if (ent.bloatTimer > 0) {
+            ent.bloatTimer--;
+            ent.el.classList.add("bloated");
+          } else {
+            ent.el.classList.remove("bloated");
+          }
+
+          // Kit povremeno ispušta mjehuriće
+          if (ent.species === "whale" && Math.random() < 0.035) {
+            spawnBubble(ent.x + (ent.vx > 0 ? 78 : 14), ent.y + 20);
+          }
+
+          // Ajkula: lovi najmanje ribe (size-sm) ako su blizu
+          var preyTarget = null;
+          if (ent.species === "shark") {
+            var bestPreyDist = 175;
+            for (var p = 0; p < aqEntities.length; p++) {
+              var cand = aqEntities[p];
+              if (!cand || cand === ent || cand.type !== "fish" || cand.dragging) continue;
+              if (cand.sizeClass === "size-sm" && cand.species !== "crab") {
+                var pdx = cand.x - ent.x;
+                var pdy = cand.y - ent.y;
+                var pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+                if (pdist < bestPreyDist) {
+                  bestPreyDist = pdist;
+                  preyTarget = cand;
+                }
+              }
+            }
+          }
+
+          // Hrana: kit ne juri sitne granule, ostale ribe reaguju (tropska i zlatna najbrže)
+          var targetFood = null;
+          if (!preyTarget && ent.species !== "whale" && ent.species !== "crab") {
+            var searchRadius = ent.species === "tropical" ? 280 : 210;
+            var bestFoodDist = searchRadius;
+            for (var j = 0; j < aqFoods.length; j++) {
+              if (aqFoods[j].eaten) continue;
+              var fdx = aqFoods[j].x - (ent.x + 22);
+              var fdy = aqFoods[j].y - (ent.y + 18);
+              var fdist = Math.sqrt(fdx * fdx + fdy * fdy);
+              if (fdist < bestFoodDist) {
+                bestFoodDist = fdist;
+                targetFood = aqFoods[j];
+              }
+            }
+          }
+
+          if (preyTarget) {
+            var adx = preyTarget.x - ent.x;
+            var ady = preyTarget.y - ent.y;
+            var adist = Math.sqrt(adx * adx + ady * ady) || 1;
+            var huntSpeed = 2.9;
+            ent.x += (adx / adist) * huntSpeed;
+            ent.y += (ady / adist) * huntSpeed;
+            if (adx < -1) ent.el.classList.add("flipped");
+            else if (adx > 1) ent.el.classList.remove("flipped");
+
+            if (adist < 34) {
+              removeAquariumEntity(preyTarget);
+              ent.el.style.transform = "scale(1.18)";
+              (function (elRef) {
+                setTimeout(function () {
+                  if (elRef) elRef.style.transform = "scale(1)";
+                }, 180);
+              })(ent.el);
+            }
+          } else if (targetFood) {
+            var tdx = targetFood.x - (ent.x + 22);
+            var tdy = targetFood.y - (ent.y + 18);
+            var tlen = Math.sqrt(tdx * tdx + tdy * tdy) || 1;
+            var eatSpeed = ent.species === "tropical" ? 2.6 : 2.0;
+            ent.x += (tdx / tlen) * eatSpeed;
+            ent.y += (tdy / tlen) * eatSpeed;
+            if (tdx < -1) ent.el.classList.add("flipped");
+            else if (tdx > 1) ent.el.classList.remove("flipped");
+
+            if (tlen < 24) {
+              targetFood.eaten = true;
+              if (ent.species === "puffer") {
+                ent.bloatTimer = 55;
+              }
+              spawnBubble(ent.x + 20, ent.y + 8);
+            }
+          } else if (ent.species === "crab") {
+            // Rak se kreće bočno po dnu iznad pijeska
+            ent.x += ent.vx;
+            if (ent.x <= 12) {
+              ent.x = 12;
+              ent.vx = Math.abs(ent.vx);
+              ent.el.classList.remove("flipped");
+            } else if (ent.x >= maxX) {
+              ent.x = maxX;
+              ent.vx = -Math.abs(ent.vx);
+              ent.el.classList.add("flipped");
+            }
+            ent.y = tankH - 96;
+          } else if (ent.species === "octopus") {
+            // Hobotnica pravi kratke "mlazne" trzaje
+            ent.phase += 0.08;
+            var pulse = Math.sin(ent.phase);
+            var stepX = pulse > 0.35 ? ent.vx * 1.9 : ent.vx * 0.25;
+            ent.x += stepX;
+            if (ent.x <= 12) {
+              ent.x = 12;
+              ent.vx = Math.abs(ent.vx);
+              ent.el.classList.remove("flipped");
+            } else if (ent.x >= maxX) {
+              ent.x = maxX;
+              ent.vx = -Math.abs(ent.vx);
+              ent.el.classList.add("flipped");
+            }
+            ent.y += Math.cos(ent.phase * 1.4) * 0.75;
+          } else {
+            // Standardno plivanje sa specifičnim talasanjem (delfin više, kit mirno)
+            ent.x += ent.vx;
+            if (ent.x <= 10) {
+              ent.x = 10;
+              ent.vx = Math.abs(ent.vx);
+              ent.el.classList.remove("flipped");
+            } else if (ent.x >= maxX) {
+              ent.x = maxX;
+              ent.vx = -Math.abs(ent.vx);
+              ent.el.classList.add("flipped");
+            }
+
+            if (ent.species === "dolphin") {
+              ent.phase += 0.11;
+              ent.y += Math.sin(ent.phase) * 1.35;
+            } else if (ent.species === "whale") {
+              ent.phase += 0.035;
+              ent.y += Math.sin(ent.phase) * 0.35;
+            } else {
+              ent.phase += 0.06;
+              ent.y += Math.sin(ent.phase) * 0.6;
+            }
+          }
+
+          var minY = 14;
+          var maxY = ent.species === "whale" ? tankH - 165 : tankH - 125;
+          ent.x = Math.max(8, Math.min(ent.x, maxX));
+          ent.y = Math.max(minY, Math.min(ent.y, maxY));
+          ent.el.style.left = ent.x + "px";
+          ent.el.style.top = ent.y + "px";
+        }
+      }, 30);
+
+      // Početna postavka akvarijuma (kit ogroman, ajkula, delfin, male ribe, biljke i dekor)
+      addAquariumItem("fish", "whale", "🐳", "size-xl", 35, 38);
+      addAquariumItem("fish", "shark", "🦈", "size-lg", 390, 82);
+      addAquariumItem("fish", "dolphin", "🐬", "size-lg", 220, 145);
+      addAquariumItem("fish", "tropical", "🐠", "size-md", 120, 195);
+      addAquariumItem("fish", "puffer", "🐡", "size-md", 435, 205);
+      addAquariumItem("fish", "gold", "🐟", "size-sm", 295, 225);
+      addAquariumItem("fish", "crab", "🦀", "size-sm", 85, 272);
+      addAquariumItem("plant", "plant", "🌿", "size-lg", 36, 250);
+      addAquariumItem("decor", "decor", "🪨", "size-md", 145, 272);
+      addAquariumItem("plant", "plant", "🌱", "size-md", 535, 265);
+    });
+  </script>
+</body>
+</html>

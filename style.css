@@ -1,0 +1,237 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #222222;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 24px;
+  background-color: #1f3a5f;
+  color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #d9e4f2;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.nav-link {
+  background-color: #2b4f7e;
+  color: #ffffff;
+  border: 1px solid #4873ab;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: #3d6ea8;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 190px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 6px;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  z-index: 100;
+}
+
+.dropdown.open .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li {
+  margin-bottom: 4px;
+}
+
+.dropdown-menu li:last-child {
+  margin-bottom: 0;
+}
+
+.dropdown-menu .nav-link {
+  width: 100%;
+  text-align: left;
+  background-color: #f4f6f9;
+  color: #222222;
+  border-color: #dddddd;
+}
+
+.dropdown-menu .nav-link:hover,
+.dropdown-menu .nav-link.active {
+  background-color: #1f3a5f;
+  color: #ffffff;
+  border-color: #1f3a5f;
+}
+
+.container {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+}
+
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+}
+
+/* Bingo */
+.bingo-card {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 2px solid #1f3a5f;
+}
+
+.bingo-header {
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.bingo-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.bingo-table td {
+  border: 1px solid #333333;
+  padding: 8px 6px;
+  height: 76px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 13px;
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+.bingo-table td.marked {
+  background-color: #cfe2ff;
+  font-weight: bold;
+}
+
+.bingo-table td.free-space {
+  cursor: default;
+}
+
+/* Kviz */
+.question-block {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #e0e0e0;
+  background-color: #fafafa;
+}
+
+.question-block h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.question-block label {
+  display: block;
+  margin: 4px 0;
+  cursor: pointer;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 9px 16px;
+  background-color: #1f3a5f;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn:hover {
+  background-color: #2f578c;
+}
+
+.btn-secondary {
+  background-color: #666666;
+}
+
+.btn-secondary:hover {
+  background-color: #4d4d4d;
+}
+
+.result-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #cccccc;
+  background-color: #f0f4f8;
+  display: none;
+}
+
+.result-box.visible {
+  display: block;
+}
+
+.site-footer {
+  max-width: 960px;
+  margin: 0 auto 24px;
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #555555;
+}
