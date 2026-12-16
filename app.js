@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (dropdown) {
       dropdown.classList.remove("open");
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   if (toggle && dropdown) {
@@ -203,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   checkBingoStatus();
 
-  // KVIZ
+  // KVIZ (10 pitanja)
   var checkQuiz = document.getElementById("btn-check-quiz");
   var quizForm = document.getElementById("quiz-form");
   var quizResult = document.getElementById("quiz-result");
@@ -231,11 +232,16 @@ document.addEventListener("DOMContentLoaded", function () {
       var fd = new FormData(quizForm);
       var score = 0;
       var checks = [
-        { q: "Pitanje 1", ok: fd.get("q1") === "a", tip: "Hyper Text Markup Language" },
-        { q: "Pitanje 2", ok: sameArray(fd.getAll("q2"), ["ul", "ol", "li"]), tip: "<ul>, <ol> i <li>" },
-        { q: "Pitanje 3", ok: fd.get("q3") === "img", tip: "<img>" },
-        { q: "Pitanje 4", ok: sameArray(fd.getAll("q4"), ["href", "src", "alt"]), tip: "href, src i alt" },
-        { q: "Pitanje 5", ok: fd.get("q5") === "b", tip: '<a href="example.com">Click</a>' }
+        { q: "Pitanje 1", ok: fd.get("q1") === "a", tip: "Cascading Style Sheets" },
+        { q: "Pitanje 2", ok: fd.get("q2") === "color", tip: "color" },
+        { q: "Pitanje 3", ok: sameArray(fd.getAll("q3"), ["var", "let", "const"]), tip: "var, let i const" },
+        { q: "Pitanje 4", ok: fd.get("q4") === "hash", tip: "# (taraba)" },
+        { q: "Pitanje 5", ok: fd.get("q5") === "script", tip: '<script src="app.js"></script>' },
+        { q: "Pitanje 6", ok: sameArray(fd.getAll("q6"), ["relative", "absolute", "fixed"]), tip: "relative, absolute i fixed" },
+        { q: "Pitanje 7", ok: fd.get("q7") === "getId", tip: 'document.getElementById("naslov")' },
+        { q: "Pitanje 8", ok: fd.get("q8") === "border-radius", tip: "border-radius" },
+        { q: "Pitanje 9", ok: sameArray(fd.getAll("q9"), ["get", "post"]), tip: "GET i POST" },
+        { q: "Pitanje 10", ok: fd.get("q10") === "strict", tip: "===" }
       ];
 
       var itemsHtml = "";
@@ -245,9 +251,10 @@ document.addEventListener("DOMContentLoaded", function () {
           (checks[i].ok ? "Tačno" : "Netačno (tačno: " + escapeHtml(checks[i].tip) + ")") + "</li>";
       }
 
-      var pct = Math.round((score / 5) * 100);
+      var total = checks.length;
+      var pct = Math.round((score / total) * 100);
       quizResult.innerHTML =
-        "<div><strong>Rezultat: " + score + " / 5 (" + pct + "%)</strong></div>" +
+        "<div><strong>Rezultat: " + score + " / " + total + " (" + pct + "%)</strong></div>" +
         "<ul class='quiz-breakdown'>" + itemsHtml + "</ul>";
       quizResult.classList.add("visible");
     });
@@ -1034,7 +1041,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var sandHeight = 58;
     var elH = item.offsetHeight || 44;
 
-    // Biljke i dekor se spawnaju malo iznad spoja vode i pijeska unutar akvarijuma
     var aboveSandY = Math.max(20, tankH - sandHeight - elH - 10);
     var maxX = Math.max(40, tankW - (item.offsetWidth || 64) - 20);
 
@@ -1145,14 +1151,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Renderuje tačan trenutni ugao/stranu 3D akvarijuma i 3D police u 2D canvas za čist PNG i PDF
   function renderCurrentAquariumSnapshotCanvas() {
     var snap = document.createElement("canvas");
     snap.width = 1120;
     snap.height = 680;
     var ctx = snap.getContext("2d");
 
-    // Pozadina sobe i poda
     var roomGrad = ctx.createLinearGradient(0, 0, 0, snap.height);
     roomGrad.addColorStop(0, "#efe2cc");
     roomGrad.addColorStop(0.67, "#dfc9a8");
@@ -1161,7 +1165,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.fillStyle = roomGrad;
     ctx.fillRect(0, 0, snap.width, snap.height);
 
-    // Prozor skroz u pozadini na zidu gore lijevo
     ctx.fillStyle = "#bae6fd";
     ctx.fillRect(42, 40, 165, 195);
     ctx.strokeStyle = "#7c4d2b";
@@ -1174,13 +1177,11 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.lineTo(207, 137.5);
     ctx.stroke();
 
-    // Biljka u sobi dolje desno
     ctx.font = "76px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("🪴", snap.width - 75, 420);
 
-    // Određivanje koja strana je trenutno okrenuta naprijed prema uglu rotacije Y
     var angleY = normalizeDeg(aqRotY);
     var mirrorX = false;
     var sideTitle = "Prednja strana (0°)";
@@ -1205,7 +1206,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.fillStyle = "rgba(23, 37, 59, 0.25)";
     ctx.fillRect(tankX + depthShiftX, tankY - depthShiftY, tankW, tankH);
 
-    // Voda u akvarijumu
     var waterGrad = ctx.createLinearGradient(0, tankY, 0, tankY + tankH);
     waterGrad.addColorStop(0, "rgba(255,255,255,0.28)");
     waterGrad.addColorStop(0.65, "rgba(14,116,144,0.08)");
@@ -1221,13 +1221,11 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.fillStyle = waterGrad;
     ctx.fillRect(tankX, tankY, tankW, tankH);
 
-    // Dvorac u sredini
     ctx.globalAlpha = 0.55;
     ctx.font = "156px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
     ctx.fillText("🏰", tankX + tankW / 2, tankY + tankH - 135);
     ctx.globalAlpha = 1;
 
-    // Pijesak na dnu
     var sandH = 78;
     var sandGrad = ctx.createLinearGradient(0, tankY + tankH - sandH, 0, tankY + tankH);
     sandGrad.addColorStop(0, "#f0d8ab");
@@ -1242,7 +1240,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.lineTo(tankX + tankW, tankY + tankH - sandH);
     ctx.stroke();
 
-    // Elementi (ribe, biljke, dekor) preslikani prema trenutnom uglu rotacije
     var stage = getStageContainer();
     var domW = (stage && stage.clientWidth) || (aqTank && aqTank.clientWidth) || 560;
     var domH = (stage && stage.clientHeight) || (aqTank && aqTank.clientHeight) || 310;
@@ -1276,14 +1273,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     ctx.restore();
 
-    // Okvir akvarijuma
     ctx.strokeStyle = "#17253b";
     ctx.lineWidth = 6;
     ctx.beginPath();
     ctx.roundRect(tankX, tankY, tankW, tankH, 14);
     ctx.stroke();
 
-    // Drvena polica ispod akvarijuma
     var shelfW = 860;
     var shelfH = 32;
     var shelfX = (snap.width - shelfW) / 2;
@@ -1300,7 +1295,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    // Oznaka trenutnog ugla u uglu slike
     ctx.fillStyle = "rgba(23, 37, 59, 0.78)";
     ctx.beginPath();
     ctx.roundRect(tankX + 12, tankY + 12, 230, 30, 6);
@@ -1327,7 +1321,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Glavni loop animacije: hrana, mjehurići, posebna ponašanja vrsta i ajkula koja jede male ribe
   setInterval(function () {
     var stage = getStageContainer();
     if (!stage) return;
@@ -1335,7 +1328,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var tankH = stage.clientHeight || (aqTank ? aqTank.clientHeight : 310) || 310;
     var sandTop = tankH - 64;
 
-    // 1. Hrana pada prema dnu
     for (var f = aqFoods.length - 1; f >= 0; f--) {
       var food = aqFoods[f];
       if (food.eaten) {
@@ -1351,7 +1343,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    // 2. Mjehurići idu prema površini
     for (var b = aqBubbles.length - 1; b >= 0; b--) {
       var bub = aqBubbles[b];
       bub.y -= bub.vy;
@@ -1373,7 +1364,6 @@ document.addEventListener("DOMContentLoaded", function () {
       var widthAllowance = ent.species === "whale" ? 115 : 85;
       var maxX = Math.max(20, tankW - widthAllowance);
 
-      // Napuhača se kratko naduva kad pojede
       if (ent.bloatTimer > 0) {
         ent.bloatTimer--;
         ent.el.classList.add("bloated");
@@ -1381,12 +1371,10 @@ document.addEventListener("DOMContentLoaded", function () {
         ent.el.classList.remove("bloated");
       }
 
-      // Kit povremeno ispušta mjehuriće
       if (ent.species === "whale" && Math.random() < 0.035) {
         spawnBubble(ent.x + (ent.vx > 0 ? 78 : 14), ent.y + 20);
       }
 
-      // Ajkula: lovi najmanje ribe (size-sm) ako su blizu
       var preyTarget = null;
       if (ent.species === "shark") {
         var bestPreyDist = 175;
@@ -1405,7 +1393,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
 
-      // Hrana: kit i rak ne jure sitne granule, ostale ribe reaguju
       var targetFood = null;
       if (!preyTarget && ent.species !== "whale" && ent.species !== "crab") {
         var searchRadius = ent.species === "tropical" ? 280 : 210;
@@ -1459,7 +1446,6 @@ document.addEventListener("DOMContentLoaded", function () {
           spawnBubble(ent.x + 20, ent.y + 8);
         }
       } else if (ent.species === "crab") {
-        // Rak se kreće bočno po dnu, ali se može slobodno prevlačiti i gore-dole
         ent.x += ent.vx;
         if (ent.x <= 12) {
           ent.x = 12;
@@ -1471,7 +1457,6 @@ document.addEventListener("DOMContentLoaded", function () {
           ent.el.classList.add("flipped");
         }
       } else if (ent.species === "octopus") {
-        // Hobotnica pravi kratke "mlazne" trzaje
         ent.phase += 0.08;
         var pulse = Math.sin(ent.phase);
         var stepX = pulse > 0.35 ? ent.vx * 1.9 : ent.vx * 0.25;
@@ -1487,7 +1472,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         ent.y += Math.cos(ent.phase * 1.4) * 0.75;
       } else {
-        // Standardno plivanje sa specifičnim talasanjem
         ent.x += ent.vx;
         if (ent.x <= 10) {
           ent.x = 10;
@@ -1520,7 +1504,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }, 30);
 
-  // Početna postavka akvarijuma u sredini dubine
   ensureCenterBackdrop();
   addAquariumItem("fish", "whale", "🐳", "size-xl", 35, 28);
   addAquariumItem("fish", "shark", "🦈", "size-lg", 385, 68);

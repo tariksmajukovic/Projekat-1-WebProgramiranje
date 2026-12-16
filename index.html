@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPI Akademija - Web programiranje</title>
+  <title>IPI Akademija Tuzla - Web programiranje</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -21,7 +21,7 @@
     <nav class="main-nav">
       <ul class="nav-list">
         <li><button type="button" class="nav-link active" data-section="pocetna">Početna</button></li>
-        <li><button type="button" class="nav-link" data-section="popis">Popis</button></li>
+        <li><button type="button" class="nav-link" data-section="popis">Studijski programi</button></li>
         <li><button type="button" class="nav-link" data-section="raspored">Raspored</button></li>
         <li><button type="button" class="nav-link" data-section="kontakt">Kontakt</button></li>
 
@@ -45,69 +45,210 @@
   <main class="container">
     <!-- POČETNA -->
     <section id="section-pocetna" class="view-section active">
-      <div class="section-header">
-        <h2>O kursevima</h2>
+      <div class="hero-banner">
+        <h2>Odluči se za kvalitet — biraj studij po mjeri poslodavca!</h2>
+        <p>
+          Na Internacionalnoj poslovno-informacionoj akademiji (IPI Akademija) Tuzla možete upisati
+          trogodišnje studijske programe (<strong>180 ECTS</strong>) iz oblasti informacionih tehnologija,
+          tržišnih komunikacija i savremenog poslovanja i informatičkog menadžmenta, ili četverogodišnji
+          studijski program (<strong>240 ECTS</strong>): Informatika i računarstvo.
+        </p>
+        <p>
+          Uz praktičnu nastavu, obaveznu stručnu praksu, visok nivo znanja i stručnosti akademskog kadra
+          obrazujemo i pružamo podršku mladima u razvoju njihovih ideja, te ih adekvatno pripremamo za tržište rada.
+        </p>
+        <div class="actions" style="margin-bottom:0;">
+          <button type="button" class="btn" data-section="popis">Pogledaj studijske programe</button>
+          <button type="button" class="btn btn-secondary" data-section="raspored">Raspored nastave</button>
+          <button type="button" class="btn btn-secondary" data-section="kontakt">Kontakt i upis</button>
+        </div>
       </div>
 
-      <article class="content-article">
-        <p>IPI akademija više od pet godina održava stručne kurseve iz područja ICT-a.</p>
-        <p>Kursevi IPI namijenjeni su svima zainteresiranima za stjecanje osnovnih znanja o uporabi informacijsko-komunikacijskih tehnologija.</p>
-        <p>Kursevi su podijeljeni u nekoliko skupina:</p>
-        <ul>
-          <li>kursevi iz osnova upotrebe računara i Interneta</li>
-          <li>kursevi o web-tehnologijama, izradi web-stranica i web-sjedišta</li>
-          <li>kursevi o informatičkoj sigurnosti</li>
-          <li>uvodni kursevi o Linuxu i drugi.</li>
-        </ul>
-        <p>Kursevi se održavaju u moderno opremljenim, klimatiziranim učionicama veličine 50m2.</p>
-        <p>
-          Na osnovne kurseve mogu se prijaviti svi zainteresirani polaznici. Za polaznike koji su članovi akademske
-          zajednice (studenti, nastavnici te uposlenici visokih učilišta i javnih znanstvenih instituta) osigurane su
-          posebne pogodnosti (znatno niže cijene ili besplatni kursevi), a neke od pogodnosti primjenjuju se i na
-          polaznike koji nisu članovi akademske zajednice. I za nezaposlene su osigurani popusti za pohađanje kurseva.
-        </p>
-        <p>Objavljen je Raspored kurseva za tekući mjesec.</p>
-        <p>Za sva pitanja vezano za kurseve obratite se na e-mail adresu info@ipi-akademija.ba.</p>
-      </article>
+      <div class="home-grid">
+        <article class="content-article">
+          <div class="section-header">
+            <h2>Aktuelne vijesti i obavijesti</h2>
+          </div>
+
+          <div class="news-card">
+            <span class="news-date">16.12.2026.</span>
+            <h3>DIEC 2026 – 9. međunarodna naučna konferencija o digitalnoj ekonomiji</h3>
+            <p>
+              Internacionalna poslovno-informaciona akademija Tuzla organizuje 9. međunarodnu naučnu
+              konferenciju o digitalnoj ekonomiji – DIEC 2026, koja okuplja istraživače, nastavnike i
+              stručnjake iz oblasti digitalne transformacije, informacionih sistema i savremenog poslovanja.
+            </p>
+          </div>
+
+          <div class="news-card">
+            <span class="news-date">11.12.2026.</span>
+            <h3>Obavijest o odbrani završnih radova</h3>
+            <p>
+              Javne odbrane završnih radova studenata I ciklusa studija održavaju se u prostorijama
+              IPI Akademije Tuzla prema utvrđenom rasporedu komisija i termina.
+            </p>
+          </div>
+
+          <div class="news-card">
+            <span class="news-date">Zimski semestar 2026/2027</span>
+            <h3>Praktična nastava i studentski projekti</h3>
+            <p>
+              Nastava iz stručnih predmeta realizuje se u savremeno opremljenim računarskim laboratorijama
+              uz podršku Moodle e-learning sistema i mentorski rad sa nastavnicima i asistentima.
+            </p>
+          </div>
+        </article>
+
+        <aside class="home-sidebar">
+          <div class="info-panel">
+            <h3>Zašto studirati na IPI Akademiji?</h3>
+            <ul>
+              <li>Savremeni studijski programi usklađeni sa potrebama IT i poslovnog sektora</li>
+              <li>Obavezna stručna praksa u partnerskim kompanijama</li>
+              <li>Rad u malim grupama i fokus na praktične vježbe</li>
+              <li>Međunarodna saradnja i naučna konferencija DIEC</li>
+              <li>Podrška studentskim idejama i takmičenju App Challenge</li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <h3>Korisni linkovi</h3>
+            <ul class="link-list">
+              <li><a href="http://ipi-nastava.ba/moodle/login/index.php" target="_blank" rel="noopener">Moodle e-Nastava IPI Akademije</a></li>
+              <li><a href="https://ipi-akademija.ba/home" target="_blank" rel="noopener">Zvanična web stranica IPI Akademije</a></li>
+              <li><a href="https://www.ehea.info/" target="_blank" rel="noopener">European Higher Education Area (Bologna Process)</a></li>
+              <li><a href="http://www.hea.gov.ba/" target="_blank" rel="noopener">Agencija za razvoj visokog obrazovanja i osiguranje kvaliteta</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <!-- POPIS -->
+    <!-- POPIS (STUDIJSKI PROGRAMI) -->
     <section id="section-popis" class="view-section">
       <div class="section-header">
-        <h2>Popis kurseva</h2>
+        <h2>Studijski programi (ECTS)</h2>
+        <p>Pregled akreditovanih studijskih programa prvog ciklusa studija na IPI Akademiji Tuzla.</p>
       </div>
 
       <article class="content-article">
-        <h3>Kursevi o osnovama upotrebe računara i Interneta</h3>
-        <ol>
-          <li>Osnove računara (Windows)</li>
-          <li>Osnove komunikacija (Internet Explorer, Microsoft Outlook)</li>
-          <li>Obrada teksta (Word)</li>
-          <li>Proračunske tablice (Excel)</li>
-          <li>Upotreba baza podataka (Access)</li>
-          <li>Prezentacije (PowerPoint)</li>
-          <li>IT sigurnost</li>
-          <li>Online saradnja</li>
-        </ol>
+        <h3>Trogodišnji studijski programi — 180 ECTS (6 semestara)</h3>
 
-        <h3>Kursevi o web-tehnologijama, izradi web-stranica i web-sjedišta</h3>
-        <ol>
-          <li>Uvod u HTML</li>
-          <li>Uvod u CSS</li>
-          <li>Osnove JavaScripta</li>
-          <li>Uvod u XML</li>
-        </ol>
+        <div class="program-grid">
+          <div class="program-card">
+            <div class="program-badge">180 ECTS • 3 godine (6 semestara)</div>
+            <h4>1. Informacione tehnologije</h4>
+            <p><strong>Stručno zvanje:</strong> Bachelor informacionih tehnologija (180 ECTS)</p>
+            <p>
+              Program je usmjeren na razvoj softvera, web i mobilnih aplikacija, baze podataka, računarske mreže,
+              operativne sisteme i informacijsku sigurnost.
+            </p>
+          </div>
+
+          <div class="program-card">
+            <div class="program-badge">180 ECTS • 3 godine (6 semestara)</div>
+            <h4>2. Tržišne komunikacije</h4>
+            <p><strong>Stručno zvanje:</strong> Bachelor tržišnih komunikacija (180 ECTS)</p>
+            <p>
+              Program objedinjuje savremeni marketing, digitalne komunikacije, odnose s javnošću, brendiranje,
+              istraživanje tržišta i upravljanje medijskim kampanjama.
+            </p>
+          </div>
+
+          <div class="program-card">
+            <div class="program-badge">180 ECTS • 3 godine (6 semestara)</div>
+            <h4>3. Savremeno poslovanje i informatički menadžment</h4>
+            <p><strong>Stručno zvanje:</strong> Bachelor poslovne ekonomije i informatičkog menadžmenta (180 ECTS)</p>
+            <p>
+              Program povezuje ekonomiju, menadžment, finansije i elektronsko poslovanje sa primjenom
+              poslovnih informacionih sistema u upravljanju organizacijama.
+            </p>
+          </div>
+        </div>
+
+        <h3>Četverogodišnji studijski program — 240 ECTS (8 semestara)</h3>
+
+        <div class="program-grid">
+          <div class="program-card program-card-wide">
+            <div class="program-badge badge-accent">240 ECTS • 4 godine (8 semestara)</div>
+            <h4>4. Informatika i računarstvo</h4>
+            <p><strong>Stručno zvanje:</strong> Bachelor – inženjer informatike i računarstva (240 ECTS)</p>
+            <p>
+              Četverogodišnji inženjerski studijski program koji pruža dublja teorijska i praktična znanja iz
+              računarskih nauka, softverskog inženjerstva, naprednih algoritama, arhitekture računara,
+              inteligentnih sistema i složenih informacionih infrastruktura.
+            </p>
+          </div>
+        </div>
       </article>
     </section>
 
     <!-- RASPORED -->
     <section id="section-raspored" class="view-section">
       <div class="section-header">
-        <h2>Raspored kurseva</h2>
+        <h2>Raspored nastave — Zimski semestar 2026/2027</h2>
+        <p>Okvirni pregled održavanja predavanja i laboratorijskih vježbi po studijskim programima i godinama studija.</p>
       </div>
 
       <article class="content-article">
-        <p>Objavljen je raspored kurseva za juni.</p>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Dan</th>
+                <th>Termin</th>
+                <th>Studijski program</th>
+                <th>Predmet / Aktivnost</th>
+                <th>Sala</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ponedjeljak</td>
+                <td>09:00 – 12:15</td>
+                <td>Informacione tehnologije (180 ECTS)</td>
+                <td>Web programiranje (Predavanja i vježbe)</td>
+                <td>Računarska sala 1</td>
+              </tr>
+              <tr>
+                <td>Utorak</td>
+                <td>10:00 – 13:15</td>
+                <td>Informatika i računarstvo (240 ECTS)</td>
+                <td>Baze podataka i informacioni sistemi</td>
+                <td>Računarska sala 2</td>
+              </tr>
+              <tr>
+                <td>Srijeda</td>
+                <td>09:30 – 12:45</td>
+                <td>Savremeno poslovanje i inf. menadžment (180 ECTS)</td>
+                <td>Elektronsko poslovanje i digitalna ekonomija</td>
+                <td>Amfiteatar A1</td>
+              </tr>
+              <tr>
+                <td>Četvrtak</td>
+                <td>11:00 – 14:15</td>
+                <td>Tržišne komunikacije (180 ECTS)</td>
+                <td>Digitalni marketing i društvene mreže</td>
+                <td>Učionica U2</td>
+              </tr>
+              <tr>
+                <td>Petak</td>
+                <td>10:00 – 13:00</td>
+                <td>Svi studijski programi</td>
+                <td>Konsultacije, nadoknade i stručna praksa</td>
+                <td>Kabineti / Moodle</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="address-box" style="margin-top:16px;">
+          <p style="margin:0;">
+            <strong>Napomena za studente:</strong> Detaljan sedmični raspored po grupama, nastavni materijali
+            i rokovi za predaju projektnih zadataka redovno se objavljuju na platformi
+            <a href="http://ipi-nastava.ba/moodle/login/index.php" target="_blank" rel="noopener">IPI Moodle e-Nastava</a>.
+          </p>
+        </div>
       </article>
     </section>
 
@@ -115,23 +256,23 @@
     <section id="section-kontakt" class="view-section">
       <div class="section-header">
         <h2>Kontakt</h2>
+        <p>Informacije za studente, kandidate za upis i poslovne partnere.</p>
       </div>
 
       <article class="content-article">
-        <p>Do IPI-ja se može doći javnim gradskim prevozom ili taksijem.</p>
+        <p>Do IPI Akademije u centru Tuzle (Skver) može se doći javnim gradskim prevozom ili taksijem.</p>
 
         <div class="address-box">
-          <p style="margin:0 0 6px;"><strong>Naša adresa je:</strong></p>
+          <p style="margin:0 0 6px;"><strong>Internacionalna poslovno-informaciona akademija Tuzla</strong></p>
           <p style="margin:0;">
-            Sveučilišni računski centar<br />
             Kulina bana br. 2 (Skver)<br />
-            Tuzla<br />
-            75000<br />
-            Bosna i Hercegovina
+            75000 Tuzla<br />
+            Bosna i Hercegovina<br /><br />
+            <strong>Telefon:</strong> +387 35 258 454<br />
+            <strong>E-mail:</strong> info@ipi-akademija.ba<br />
+            <strong>Web:</strong> www.ipi-akademija.ba
           </p>
         </div>
-
-        <p>E-mail: info@ipi-akademija.ba</p>
       </article>
     </section>
 
@@ -159,39 +300,39 @@
         <table id="bingo-table" class="bingo-table">
           <tbody>
             <tr>
-              <td>Putovao je van zemlje.</td>
-              <td>Letio je avionom.</td>
-              <td>Ima više od troje braće i sestara.</td>
-              <td>Ima pet ili više kućnih ljubimaca.</td>
-              <td>Voli jesti kisele krastavce.</td>
+              <td>Pije kafu bez šećera.</td>
+              <td>Zna voziti bicikl bez ruku.</td>
+              <td>Ima vozačku dozvolu.</td>
+              <td>Ustaje prije 7 ujutro.</td>
+              <td>Voli ljutu hranu.</td>
             </tr>
             <tr>
-              <td>Igra košarku.</td>
-              <td>Voli Disney-eve crtane filmove.</td>
-              <td>Voli crtati.</td>
-              <td>Voli HTML.</td>
-              <td>Zna roniti.</td>
+              <td>Navija za isti klub kao ti.</td>
+              <td>Čita knjige u slobodno vrijeme.</td>
+              <td>Voli zimovanje i skijanje.</td>
+              <td>Zna kuhati neko tradicionalno jelo.</td>
+              <td>Ima psa kao kućnog ljubimca.</td>
             </tr>
             <tr>
-              <td>Omiljena boja je narančasta.</td>
-              <td>Ne voli plažu.</td>
+              <td>Rođen je u ljetnom mjesecu.</td>
+              <td>Voli gledati horor filmove.</td>
               <td class="free-space marked">SLOBODAN PROSTOR</td>
-              <td>Dobar je u matematici.</td>
-              <td>Nema kućne ljubimce.</td>
+              <td>Brzo kuca na tastaturi.</td>
+              <td>Koristi Linux operativni sistem.</td>
             </tr>
             <tr>
-              <td>Ne voli čokoladu.</td>
-              <td>Boji se pauka.</td>
-              <td>Voli peći kolačiće.</td>
-              <td>Svira instrument.</td>
-              <td>Alergičan je na mačke ili pse.</td>
+              <td>Nikad nije slomio nijednu kost.</td>
+              <td>Voli rješavati zagonetke i sudoku.</td>
+              <td>Govori najmanje dva strana jezika.</td>
+              <td>Igra šah.</td>
+              <td>Voli putovati vozom.</td>
             </tr>
             <tr>
-              <td>Slavi rođendan u oktobru.</td>
-              <td>Voli jesti sir.</td>
-              <td>Igra online igre.</td>
-              <td>Ne voli pizzu.</td>
-              <td>Voli pjevati.</td>
+              <td>Ima više od 1000 slika u telefonu.</td>
+              <td>Ne pije gazirane sokove.</td>
+              <td>Bavi se nekim sportom rekreativno.</td>
+              <td>Voli kišne dane.</td>
+              <td>Zna napraviti web stranicu od nule.</td>
             </tr>
           </tbody>
         </table>
@@ -203,47 +344,82 @@
       <div class="section-header">
         <h2>KVIZ</h2>
         <p>
-          Dobrodošli u studentski kviz! Testirajte svoje znanje o HTML-u i osnovama weba. Odaberite
-          tačan odgovor(e) za svako pitanje. Neki mogu imati više tačnih opcija!
+          Dobrodošli u studentski kviz! Testirajte svoje znanje o CSS-u, JavaScriptu i web tehnologijama.
+          Odaberite tačan odgovor(e) za svako pitanje. Neki mogu imati više tačnih opcija!
         </p>
       </div>
 
       <form id="quiz-form" class="quiz-form">
         <div class="question-block">
-          <h3>1. Šta je skraćenica HTML?</h3>
-          <label><input type="radio" name="q1" value="a" /> Hyper Text Markup Language</label>
-          <label><input type="radio" name="q1" value="b" /> High Text Markdown Language</label>
-          <label><input type="radio" name="q1" value="c" /> Hyper Text Makeup Language</label>
+          <h3>1. Šta je skraćenica CSS?</h3>
+          <label><input type="radio" name="q1" value="a" /> Cascading Style Sheets</label>
+          <label><input type="radio" name="q1" value="b" /> Creative Style System</label>
+          <label><input type="radio" name="q1" value="c" /> Computer Style Syntax</label>
         </div>
 
         <div class="question-block">
-          <h3>2. Koje se oznake koriste za izradu popisa u HTML-u?</h3>
-          <label><input type="checkbox" name="q2" value="ul" /> &lt;ul&gt;</label>
-          <label><input type="checkbox" name="q2" value="ol" /> &lt;ol&gt;</label>
-          <label><input type="checkbox" name="q2" value="li" /> &lt;li&gt;</label>
-          <label><input type="checkbox" name="q2" value="br" /> &lt;br&gt;</label>
+          <h3>2. Koja CSS osobina mijenja boju teksta elementa?</h3>
+          <label><input type="radio" name="q2" value="color" /> color</label>
+          <label><input type="radio" name="q2" value="font-color" /> font-color</label>
+          <label><input type="radio" name="q2" value="text-color" /> text-color</label>
         </div>
 
         <div class="question-block">
-          <h3>3. Koja se oznaka koristi za umetanje slike?</h3>
-          <label><input type="radio" name="q3" value="image" /> &lt;image&gt;</label>
-          <label><input type="radio" name="q3" value="img" /> &lt;img&gt;</label>
-          <label><input type="radio" name="q3" value="src" /> &lt;src&gt;</label>
+          <h3>3. Koje su validne ključne riječi za deklaraciju varijable u JavaScriptu?</h3>
+          <label><input type="checkbox" name="q3" value="var" /> var</label>
+          <label><input type="checkbox" name="q3" value="let" /> let</label>
+          <label><input type="checkbox" name="q3" value="const" /> const</label>
+          <label><input type="checkbox" name="q3" value="int" /> int</label>
         </div>
 
         <div class="question-block">
-          <h3>4. Koji od sljedećih su valjani HTML atributi?</h3>
-          <label><input type="checkbox" name="q4" value="href" /> href</label>
-          <label><input type="checkbox" name="q4" value="src" /> src</label>
-          <label><input type="checkbox" name="q4" value="bold" /> bold</label>
-          <label><input type="checkbox" name="q4" value="alt" /> alt</label>
+          <h3>4. Kojim simbolom se u CSS-u označava ID selektor?</h3>
+          <label><input type="radio" name="q4" value="hash" /> # (taraba)</label>
+          <label><input type="radio" name="q4" value="dot" /> . (tačka)</label>
+          <label><input type="radio" name="q4" value="star" /> * (zvjezdica)</label>
         </div>
 
         <div class="question-block">
-          <h3>5. Koji je ispravan način za stvaranje linkova u HTML-u?</h3>
-          <label><input type="radio" name="q5" value="a" /> &lt;a url="example.com"&gt;Click&lt;/a&gt;</label>
-          <label><input type="radio" name="q5" value="b" /> &lt;a href="example.com"&gt;Click&lt;/a&gt;</label>
-          <label><input type="radio" name="q5" value="c" /> &lt;link&gt;Click&lt;/link&gt;</label>
+          <h3>5. Koja HTML oznaka se koristi za povezivanje eksternog JavaScript fajla?</h3>
+          <label><input type="radio" name="q5" value="script" /> &lt;script src="app.js"&gt;&lt;/script&gt;</label>
+          <label><input type="radio" name="q5" value="js" /> &lt;js href="app.js"&gt;</label>
+          <label><input type="radio" name="q5" value="link" /> &lt;link rel="js" href="app.js"&gt;</label>
+        </div>
+
+        <div class="question-block">
+          <h3>6. Koje od navedenih vrijednosti su validne za CSS osobinu <code>position</code>?</h3>
+          <label><input type="checkbox" name="q6" value="relative" /> relative</label>
+          <label><input type="checkbox" name="q6" value="absolute" /> absolute</label>
+          <label><input type="checkbox" name="q6" value="fixed" /> fixed</label>
+          <label><input type="checkbox" name="q6" value="center" /> center</label>
+        </div>
+
+        <div class="question-block">
+          <h3>7. Kako se u JavaScriptu pristupa elementu sa <code>id="naslov"</code>?</h3>
+          <label><input type="radio" name="q7" value="getId" /> document.getElementById("naslov")</label>
+          <label><input type="radio" name="q7" value="getClass" /> document.getElementByClass("naslov")</label>
+          <label><input type="radio" name="q7" value="queryClass" /> document.querySelector(".naslov")</label>
+        </div>
+
+        <div class="question-block">
+          <h3>8. Koja CSS osobina se koristi za zaobljavanje uglova okvira?</h3>
+          <label><input type="radio" name="q8" value="border-radius" /> border-radius</label>
+          <label><input type="radio" name="q8" value="corner-round" /> corner-round</label>
+          <label><input type="radio" name="q8" value="box-curve" /> box-curve</label>
+        </div>
+
+        <div class="question-block">
+          <h3>9. Koji su validni HTTP metodi za slanje podataka sa web forme?</h3>
+          <label><input type="checkbox" name="q9" value="get" /> GET</label>
+          <label><input type="checkbox" name="q9" value="post" /> POST</label>
+          <label><input type="checkbox" name="q9" value="send" /> SEND</label>
+        </div>
+
+        <div class="question-block">
+          <h3>10. Koji operator u JavaScriptu provjerava i vrijednost i tip podatka?</h3>
+          <label><input type="radio" name="q10" value="strict" /> ===</label>
+          <label><input type="radio" name="q10" value="loose" /> ==</label>
+          <label><input type="radio" name="q10" value="assign" /> =</label>
         </div>
 
         <div class="actions">
@@ -435,7 +611,6 @@
               <div class="aq-zoom-wrap" id="aq-zoom-wrap">
                 <div class="aq-zoom-stage" id="aq-zoom-stage">
                   <div class="aq-rig-3d" id="aq-rig-3d">
-                    <!-- 3D Akvarijum sa providnijim staklenim zidovima da se ribe i ukrasi vide sa sve 4 strane -->
                     <div class="aq-tank-3d">
                       <div class="aq-side aq-front" id="aq-tank"></div>
                       <div class="aq-side aq-back"></div>
@@ -444,11 +619,9 @@
                       <div class="aq-side aq-top"></div>
                       <div class="aq-side aq-bottom"></div>
 
-                      <!-- Sadržaj u sredini dubine (translateZ(0px)) — uvijek vidljiv sa sve 4 strane -->
                       <div class="aq-center-stage" id="aq-center-stage"></div>
                     </div>
 
-                    <!-- 3D Drvena polica / podloga ispod akvarijuma koja se okreće skupa s njim -->
                     <div class="aq-shelf-3d" aria-hidden="true">
                       <div class="aq-wood-face aq-wood-front"></div>
                       <div class="aq-wood-face aq-wood-back"></div>
@@ -468,7 +641,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>IPI Akademija Tuzla — Web programiranje</p>
+    <p>Internacionalna poslovno-informaciona akademija Tuzla — Web programiranje</p>
   </footer>
 
   <!-- MODAL: DODAJ KANBAN ZADATAK -->
