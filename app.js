@@ -755,7 +755,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   loadKanbanState();
 
-  // 4. 3D AKVARIJUM I 3D POLICA (360° ROTACIJA + SREDINA DUBINE + SNAPSHOT TRENUTNOG UGLA)
+  // 4. 3D AKVARIJUM I 3D POLICA (360° ROTACIJA + LED RASVJETA + SNAPSHOT TRENUTNOG UGLA)
   var aqTank = document.getElementById("aq-tank");
   var aqCenterStage = document.getElementById("aq-center-stage");
   var aqSides = document.querySelectorAll(".aq-side");
@@ -764,6 +764,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var aqZoomStage = document.getElementById("aq-zoom-stage");
   var aqWaterSelect = document.getElementById("aq-water-color");
   var aqWaterChips = document.querySelectorAll(".aq-water-chip");
+  var aqLedToggle = document.getElementById("aq-led-toggle");
+  var aqLedSelect = document.getElementById("aq-led-color");
+  var aqLedChips = document.querySelectorAll(".aq-led-chip");
+  var aqLedStrip = document.getElementById("aq-led-strip");
+  var aqLedBeam = document.getElementById("aq-led-beam");
   var aqSwimBtn = document.getElementById("aq-swim-btn");
   var aqFeedBtn = document.getElementById("aq-feed-btn");
   var aqClearBtn = document.getElementById("aq-clear-btn");
@@ -783,6 +788,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var aqRotX = 0;
   var aqRotY = 0;
   var aqCurrentWater = "#7ec8f2";
+  var aqLedEnabled = true;
+  var aqCurrentLed = "#e0f7ff";
   var aqEntities = [];
   var aqFoods = [];
   var aqBubbles = [];
@@ -812,6 +819,84 @@ document.addEventListener("DOMContentLoaded", function () {
       sand.className = "aq-sand";
       stage.appendChild(sand);
     }
+  }
+
+  function hexToRgba(hex, alpha) {
+    var clean = String(hex || "#e0f7ff").replace("#", "").trim();
+    if (clean.length === 3) {
+      clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+    }
+    var num = parseInt(clean, 16);
+    if (isNaN(num)) return "rgba(224, 247, 255, " + alpha + ")";
+    var r = (num >> 16) & 255;
+    var g = (num >> 8) & 255;
+    var b = num & 255;
+    return "rgba(" + r + ", " + g + ", " + b + ", " + alpha + ")";
+  }
+
+  function applyAquariumLed() {
+    var rig = aqRig3d || aqViewport;
+    if (rig) {
+      rig.classList.toggle("aq-led-off", !aqLedEnabled);
+    }
+    if (aqLedToggle) {
+      aqLedToggle.textContent = aqLedEnabled ? "LED: Uklj" : "LED: Isklj";
+      aqLedToggle.classList.toggle("btn-secondary", !aqLedEnabled);
+    }
+    if (aqLedSelect) {
+      aqLedSelect.value = aqCurrentLed;
+    }
+    for (var c = 0; c < aqLedChips.length; c++) {
+      var chipColor = aqLedChips[c].getAttribute("data-color");
+      aqLedChips[c].classList.toggle("active", chipColor && chipColor.toLowerCase() === aqCurrentLed.toLowerCase());
+    }
+
+    if (aqLedStrip) {
+      aqLedStrip.style.background = aqCurrentLed;
+      aqLedStrip.style.boxShadow = aqLedEnabled
+        ? "0 0 18px " + aqCurrentLed + ", 0 0 36px " + aqCurrentLed
+        : "none";
+    }
+    if (aqLedBeam) {
+      aqLedBeam.style.background =
+        "linear-gradient(180deg, " +
+        hexToRgba(aqCurrentLed, 0.42) +
+        " 0%, " +
+        hexToRgba(aqCurrentLed, 0.14) +
+        " 55%, " +
+        hexToRgba(aqCurrentLed, 0.02) +
+        " 100%)";
+    }
+    for (var i = 0; i < aqSides.length; i++) {
+      if (!aqSides[i].classList.contains("aq-bottom")) {
+        aqSides[i].style.boxShadow = aqLedEnabled
+          ? "inset 0 0 22px " + hexToRgba(aqCurrentLed, 0.45) + ", 0 0 14px " + hexToRgba(aqCurrentLed, 0.25)
+          : "inset 0 0 12px rgba(15, 23, 42, 0.25)";
+      }
+    }
+  }
+
+  if (aqLedToggle) {
+    aqLedToggle.addEventListener("click", function () {
+      aqLedEnabled = !aqLedEnabled;
+      applyAquariumLed();
+    });
+  }
+
+  if (aqLedSelect) {
+    aqLedSelect.addEventListener("change", function () {
+      aqCurrentLed = aqLedSelect.value;
+      if (!aqLedEnabled) aqLedEnabled = true;
+      applyAquariumLed();
+    });
+  }
+
+  for (var lc = 0; lc < aqLedChips.length; lc++) {
+    aqLedChips[lc].addEventListener("click", function () {
+      aqCurrentLed = this.getAttribute("data-color") || "#e0f7ff";
+      if (!aqLedEnabled) aqLedEnabled = true;
+      applyAquariumLed();
+    });
   }
 
   function normalizeDeg(deg) {
@@ -1158,10 +1243,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var ctx = snap.getContext("2d");
 
     var roomGrad = ctx.createLinearGradient(0, 0, 0, snap.height);
-    roomGrad.addColorStop(0, "#efe2cc");
-    roomGrad.addColorStop(0.67, "#dfc9a8");
-    roomGrad.addColorStop(0.67, "#c4a67c");
-    roomGrad.addColorStop(1, "#a9875b");
+    roomGrad.addColorStop(0, aqLedEnabled ? "#efe2cc" : "#b8ab97");
+    roomGrad.addColorStop(0.67, aqLedEnabled ? "#dfc9a8" : "#9f917c");
+    roomGrad.addColorStop(0.67, aqLedEnabled ? "#c4a67c" : "#87765e");
+    roomGrad.addColorStop(1, aqLedEnabled ? "#a9875b" : "#6f5f49");
     ctx.fillStyle = roomGrad;
     ctx.fillRect(0, 0, snap.width, snap.height);
 
@@ -1221,6 +1306,18 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.fillStyle = waterGrad;
     ctx.fillRect(tankX, tankY, tankW, tankH);
 
+    if (aqLedEnabled) {
+      var ledGrad = ctx.createLinearGradient(0, tankY, 0, tankY + tankH);
+      ledGrad.addColorStop(0, hexToRgba(aqCurrentLed, 0.42));
+      ledGrad.addColorStop(0.6, hexToRgba(aqCurrentLed, 0.14));
+      ledGrad.addColorStop(1, hexToRgba(aqCurrentLed, 0.02));
+      ctx.fillStyle = ledGrad;
+      ctx.fillRect(tankX, tankY, tankW, tankH);
+    } else {
+      ctx.fillStyle = "rgba(10, 20, 35, 0.35)";
+      ctx.fillRect(tankX, tankY, tankW, tankH);
+    }
+
     ctx.globalAlpha = 0.55;
     ctx.font = "156px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
     ctx.fillText("🏰", tankX + tankW / 2, tankY + tankH - 135);
@@ -1271,6 +1368,11 @@ document.addEventListener("DOMContentLoaded", function () {
       ctx.restore();
     }
 
+    if (aqLedEnabled) {
+      ctx.fillStyle = aqCurrentLed;
+      ctx.fillRect(tankX + 18, tankY + 2, tankW - 36, 9);
+    }
+
     ctx.restore();
 
     ctx.strokeStyle = "#17253b";
@@ -1297,12 +1399,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     ctx.fillStyle = "rgba(23, 37, 59, 0.78)";
     ctx.beginPath();
-    ctx.roundRect(tankX + 12, tankY + 12, 230, 30, 6);
+    ctx.roundRect(tankX + 12, tankY + 12, 310, 30, 6);
     ctx.fill();
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 13px 'Segoe UI', Arial, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText(sideTitle + " • Zoom " + Math.round(aqZoom * 100) + "%", tankX + 22, tankY + 27);
+    ctx.fillText(
+      sideTitle + " • LED: " + (aqLedEnabled ? aqCurrentLed : "Isklj") + " • " + Math.round(aqZoom * 100) + "%",
+      tankX + 22,
+      tankY + 27
+    );
 
     return snap;
   }
@@ -1516,4 +1622,5 @@ document.addEventListener("DOMContentLoaded", function () {
   addAquariumItem("decor", "decor", "🪨", "size-md", 145);
   addAquariumItem("plant", "plant", "🌱", "size-md", 495);
   applyAquariumTransform();
+  applyAquariumLed();
 });

@@ -820,20 +820,24 @@ body {
 
 .aq-water-swatches {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
 }
 
-.aq-water-chip {
+.aq-water-chip,
+.aq-led-chip {
   width: 24px;
   height: 24px;
   border-radius: 50%;
   border: 2px solid #ffffff;
   box-shadow: 0 0 0 1px #64748b;
   cursor: pointer;
+  transition: transform 0.12s ease;
 }
 
-.aq-water-chip.active {
+.aq-water-chip.active,
+.aq-led-chip.active {
   box-shadow: 0 0 0 2px var(--primary);
   transform: scale(1.08);
 }
@@ -981,6 +985,7 @@ body {
   opacity: 0.42;
   pointer-events: none;
   backface-visibility: visible;
+  transition: box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
 }
 
 .aq-front {
@@ -1036,6 +1041,49 @@ body {
   z-index: 6;
 }
 
+/* LED TRAKA I SVJETLOSNI SNOP */
+.aq-led-strip {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 8px;
+  border-radius: 0 0 6px 6px;
+  background: #e0f7ff;
+  box-shadow: 0 0 18px #e0f7ff, 0 0 36px #e0f7ff;
+  pointer-events: none;
+  z-index: 7;
+  transition: opacity 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aq-led-beam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(224, 247, 255, 0.36) 0%,
+    rgba(224, 247, 255, 0.12) 55%,
+    rgba(224, 247, 255, 0.02) 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.aq-led-off .aq-led-strip,
+.aq-led-off .aq-led-beam {
+  opacity: 0;
+}
+
+.aq-led-off .aq-caustics {
+  opacity: 0.15;
+}
+
+.aq-led-off .aq-side {
+  filter: brightness(0.62);
+}
+
 .aq-caustics {
   position: absolute;
   inset: 0;
@@ -1048,6 +1096,7 @@ body {
   );
   pointer-events: none;
   z-index: 1;
+  transition: opacity 0.2s ease;
 }
 
 .aq-castle-bg {

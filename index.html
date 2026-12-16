@@ -580,6 +580,31 @@
                 <button type="button" class="aq-water-chip" data-color="#2b6cb0" style="background:#2b6cb0;" title="Koraljna dubina"></button>
               </div>
             </div>
+
+            <div class="aq-water-panel">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <label for="aq-led-color" style="font-size:13px;font-weight:700;color:var(--primary);">LED rasvjeta</label>
+                <button type="button" id="aq-led-toggle" class="btn btn-sm">LED: Uklj</button>
+              </div>
+
+              <select id="aq-led-color" style="width:100%;padding:6px 8px;margin-top:6px;border:1px solid #94a3b8;border-radius:6px;font-size:13px;">
+                <option value="#e0f7ff">Hladno bijela LED</option>
+                <option value="#38bdf8">Plava RGB LED</option>
+                <option value="#a855f7">Ljubičasta / Reef LED</option>
+                <option value="#22c55e">Zelena LED</option>
+                <option value="#f97316">Topla narandžasta LED</option>
+                <option value="#ec4899">Roza LED</option>
+              </select>
+
+              <div class="aq-water-swatches" aria-label="Boje LED rasvjete">
+                <button type="button" class="aq-led-chip active" data-color="#e0f7ff" style="background:#e0f7ff;" title="Hladno bijela LED"></button>
+                <button type="button" class="aq-led-chip" data-color="#38bdf8" style="background:#38bdf8;" title="Plava RGB LED"></button>
+                <button type="button" class="aq-led-chip" data-color="#a855f7" style="background:#a855f7;" title="Ljubičasta / Reef LED"></button>
+                <button type="button" class="aq-led-chip" data-color="#22c55e" style="background:#22c55e;" title="Zelena LED"></button>
+                <button type="button" class="aq-led-chip" data-color="#f97316" style="background:#f97316;" title="Topla narandžasta LED"></button>
+                <button type="button" class="aq-led-chip" data-color="#ec4899" style="background:#ec4899;" title="Roza LED"></button>
+              </div>
+            </div>
           </aside>
 
           <div class="aq-main-panel">
@@ -619,7 +644,10 @@
                       <div class="aq-side aq-top"></div>
                       <div class="aq-side aq-bottom"></div>
 
-                      <div class="aq-center-stage" id="aq-center-stage"></div>
+                      <div class="aq-center-stage" id="aq-center-stage">
+                        <div class="aq-led-beam" id="aq-led-beam" aria-hidden="true"></div>
+                        <div class="aq-led-strip" id="aq-led-strip" aria-hidden="true"></div>
+                      </div>
                     </div>
 
                     <div class="aq-shelf-3d" aria-hidden="true">
